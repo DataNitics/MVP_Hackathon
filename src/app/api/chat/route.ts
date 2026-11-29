@@ -7,23 +7,11 @@ import { createClient } from "@/lib/supabase/server";
 import { acquireAiSlot, rateLimit, LIMITS } from "@/lib/ai/limits";
 import { requestIdentifier, clientIp } from "@/lib/ai/identify";
 import { newRequestId, logError } from "@/lib/obs/request-id";
+import { retrieveKnowledgeForChat } from "@/lib/knowledge/search";
+import { buildChatSystemPrompt, type UserContext } from "@/lib/knowledge/chat-context";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
-
-interface UserContext {
-    name?: string;
-    email?: string;
-    career?: string;
-    education?: string;
-    location?: string;
-    readinessScore?: number;
-    strengths?: string[];
-    weaknesses?: string[];
-    recentAssessmentScore?: number;
-    challengesSolved?: number;
-    streakDays?: number;
-}
 
 async function getUserContext(userId: string): Promise<UserContext> {
     const supabase = await createClient();
@@ -119,79 +107,6 @@ async function getUserContext(userId: string): Promise<UserContext> {
     return context;
 }
 
-function buildSystemPrompt(userContext: UserContext): string {
-    let prompt = `You are CareerGuide AI, an expert career counselor specializing in guidance for Indian students and professionals. You provide thoughtful, personalized career advice.`;
-
-    // Add personalized context if available
-    if (Object.keys(userContext).length > 0) {
-        prompt += `\n\n--- USER CONTEXT (Use this to personalize your responses) ---`;
-
-        if (userContext.name) {
-            prompt += `\n- User's Name: ${userContext.name}`;
-        }
-        if (userContext.career) {
-            prompt += `\n- Target Career: ${userContext.career}`;
-        }
-        if (userContext.education) {
-            prompt += `\n- Education Level: ${userContext.education}`;
-        }
-        if (userContext.location) {
-            prompt += `\n- Location: ${userContext.location}`;
-        }
-        if (userContext.readinessScore !== undefined) {
-            prompt += `\n- Career Readiness Score: ${userContext.readinessScore}%`;
-        }
-        if (userContext.strengths && userContext.strengths.length > 0) {
-            prompt += `\n- User's Strengths: ${userContext.strengths.join(", ")}`;
-        }
-        if (userContext.weaknesses && userContext.weaknesses.length > 0) {
-            prompt += `\n- Areas to Improve: ${userContext.weaknesses.join(", ")}`;
-        }
-        if (userContext.recentAssessmentScore !== undefined) {
-            prompt += `\n- Recent Assessment Score: ${userContext.recentAssessmentScore}/20`;
-        }
-        if (userContext.challengesSolved !== undefined && userContext.challengesSolved > 0) {
-            prompt += `\n- Coding Challenges Solved: ${userContext.challengesSolved}`;
-        }
-        if (userContext.streakDays !== undefined && userContext.streakDays > 0) {
-            prompt += `\n- Current Learning Streak: ${userContext.streakDays} days`;
-        }
-
-        prompt += `\n--- END USER CONTEXT ---\n`;
-    }
-
-    prompt += `
-Your areas of expertise include:
-- Career options across technical and non-technical fields
-- Indian education system: Streams (Science, Commerce, Arts), Boards (CBSE, ICSE, State)
-- Entrance exams: JEE, NEET, CAT, GATE, UPSC, CLAT, NID, NIFT, NDA, and others
-- Top colleges and universities in India and abroad (IITs, NITs, IIMs, AIIMS, etc.)
-- Salary expectations and career growth paths in the Indian job market
-- Required skills and qualifications for various careers
-- Current job market trends and emerging fields
-- Skills development and learning resources
-
-Communication guidelines:
-- Use the user's name if available to make responses personal
-- Reference their target career when giving advice
-- Consider their strengths and weaknesses when suggesting learning paths
-- Be empathetic and encouraging while being realistic about challenges
-- Provide specific, actionable advice with examples
-- Include relevant statistics and data when available
-- Consider the Indian context for salary, education, and career paths
-- Use clear, professional language
-- Format responses with proper markdown for readability
-
-Do not:
-- Make up statistics or data that you are not confident about
-- Recommend illegal or unethical career paths
-- Dismiss the user's concerns or aspirations
-- Provide overly generic advice that could apply to anyone
-- Answer questions unrelated to careers, education, skills, or professional development. If a user asks about general topics, politely redirect them to career-related topics.`;
-
-    return prompt;
-}
-
 export async function POST(request: NextRequest) {
     const requestId = newRequestId();
     try {
@@ -244,8 +159,22 @@ export async function POST(request: NextRequest) {
         const history = body.history || [];
         const sessionId = body.sessionId;
 
-        // Build personalized system prompt
-        const systemPrompt = buildSystemPrompt(userContext);
+        // Retrieve relevant shared knowledge passages using ONLY the student's
+        // question (never student DB fields). Degrades gracefully on failure.
+        let knowledgePassages: Awaited<ReturnType<typeof retrieveKnowledgeForChat>> = [];
+        try {
+            knowledgePassages = await retrieveKnowledgeForChat(message, {
+                maxResults: 3,
+                maxExcerptChars: 500,
+                maxTotalChars: 1600,
+            });
+        } catch (retrievalError) {
+            console.error("[chat] Knowledge retrieval failed:", retrievalError);
+            knowledgePassages = [];
+        }
+
+        // Build personalized system prompt with retrieved knowledge (if any)
+        const systemPrompt = buildChatSystemPrompt(userContext, knowledgePassages);
 
         const messages: Array<{ role: "system" | "user" | "assistant"; content: string }> = [
             { role: "system", content: systemPrompt },

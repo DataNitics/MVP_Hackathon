@@ -10,9 +10,10 @@ const nextConfig: NextConfig = {
   // Use standalone output only when explicitly requested (e.g. Docker self-hosting);
   // Vercel handles standard Next.js serverless output natively.
   ...(process.env.NEXT_OUTPUT_STANDALONE === "1" ? { output: "standalone" } : {}),
-  // Ensure Personal AI Brain knowledge Markdown files are bundled with /api/knowledge/*
+  // Ensure Personal AI Brain knowledge Markdown files are bundled with /api/knowledge/* and /api/chat
   outputFileTracingIncludes: {
     "/api/knowledge/**": ["./knowledge/**/*.md"],
+    "/api/chat": ["./knowledge/**/*.md"],
   },
   // SINGLE-PORT ACCESS: students only ever need the app port. The browser's
   // Supabase client uses the RELATIVE url /supa (see env.campus.template), and
