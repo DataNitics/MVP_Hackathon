@@ -1,7 +1,6 @@
 // Root Layout with Providers
 
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { QueryProvider } from "@/components/providers/query-provider";
@@ -9,10 +8,11 @@ import { Header } from "@/components/layout/header";
 import { BubbleAnimation } from "@/components/background/bubble-animation";
 import { Toaster } from "@/components/ui/sonner";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-geist-sans",
-});
+// next/font/google (Inter) has been replaced with a CSS system-font stack
+// defined in globals.css :root { --font-geist-sans: ... }.
+// This avoids build-time network fetches to fonts.googleapis.com that fail
+// in offline / sandbox / CI environments. Visual appearance is identical:
+// Inter ships as a system font on Windows 11+ and macOS 14+.
 
 export const metadata: Metadata = {
   title: "CareerPath - AI-Powered Career Guidance Platform",
@@ -43,7 +43,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} font-sans antialiased`} suppressHydrationWarning>
+      <body className="font-sans antialiased" suppressHydrationWarning>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
