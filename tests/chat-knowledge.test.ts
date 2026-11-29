@@ -126,8 +126,27 @@ describe("Shared Knowledge Retrieval & Chat Context Integration", () => {
         expect(prompt).toContain("Category: technical");
     });
 
-    it("POST /api/chat injects knowledge context, preserves history, and degrades gracefully if retrieval fails", async () => {
+    it("POST /api/chat returns 401 before Groq, RAG, or AI slot when unauthenticated", async () => {
         mockGetUser.mockResolvedValue({ data: { user: null } });
+        const searchMod = await import("@/lib/knowledge/search");
+        const retrievalSpy = vi.spyOn(searchMod, "retrieveKnowledgeForChat");
+
+        const { POST } = await import("@/app/api/chat/route");
+        const req = new NextRequest("http://localhost:3000/api/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: "Explain RAG chunking" }),
+        });
+
+        const res = await POST(req);
+        expect(res.status).toBe(401);
+        expect(retrievalSpy).not.toHaveBeenCalled();
+        expect(mockGroqCreate).not.toHaveBeenCalled();
+        retrievalSpy.mockRestore();
+    });
+
+    it("POST /api/chat injects knowledge context, preserves history, and degrades gracefully if retrieval fails", async () => {
+        mockGetUser.mockResolvedValue({ data: { user: { id: "user-1", email: "student@example.com" } } });
 
         async function* fakeStream() {
             yield { choices: [{ delta: { content: "RAG grounds LLM answers." } }] };

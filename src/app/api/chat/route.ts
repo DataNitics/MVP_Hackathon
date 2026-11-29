@@ -110,6 +110,15 @@ async function getUserContext(userId: string): Promise<UserContext> {
 export async function POST(request: NextRequest) {
     const requestId = newRequestId();
     try {
+        const supabase = await createClient();
+        const { data: { user } } = await supabase.auth.getUser();
+        if (!user) {
+            return new Response(
+                JSON.stringify({ error: "Unauthorized" }),
+                { status: 401, headers: { "Content-Type": "application/json" } }
+            );
+        }
+
         // Rate limit + AI concurrency cap (protects the shared GPU server)
         const identifier = await requestIdentifier(request).catch(() => `ip:${clientIp(request)}`);
         const rl = rateLimit(identifier, LIMITS.AI_PER_MINUTE);
@@ -128,6 +137,7 @@ export async function POST(request: NextRequest) {
         }
 
         if (!process.env.GROQ_API_KEY) {
+            slot.release();
             logError(requestId, "chat.no_api_key", new Error("GROQ_API_KEY missing"));
             return new Response(
                 JSON.stringify({ error: "GROQ_API_KEY not configured" }),
@@ -135,15 +145,9 @@ export async function POST(request: NextRequest) {
             );
         }
 
-        const supabase = await createClient();
-        const { data: { user } } = await supabase.auth.getUser();
-
-        // Get user context from database if authenticated
-        let userContext: UserContext = {};
-        if (user) {
-            userContext = await getUserContext(user.id);
-            userContext.email = user.email;
-        }
+        // Get user context from database
+        const userContext: UserContext = await getUserContext(user.id);
+        userContext.email = user.email;
 
         const body = await request.json();
 
