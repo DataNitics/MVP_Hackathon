@@ -8,6 +8,7 @@ import type { Database } from "@/types/database";
 import { z } from "zod";
 
 export const runtime = "nodejs";
+export const maxDuration = 60;
 
 type CodingChallengeInsert = Database['public']['Tables']['coding_challenges']['Insert'];
 
@@ -25,6 +26,11 @@ const challengeSchema = z.object({
 
 export async function POST(request: NextRequest) {
     const requestId = newRequestId();
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) {
+        return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
     const identifier = await requestIdentifier(request).catch(() => `ip:${clientIp(request)}`);
     const rl = rateLimit(identifier, LIMITS.AI_PER_MINUTE);
     if (!rl.allowed) {

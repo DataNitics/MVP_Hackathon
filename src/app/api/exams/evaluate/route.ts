@@ -1,10 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { groq, AI_MODEL } from "@/lib/groq/client";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { executeCodeViaBackend } from "@/lib/backends/execution-service";
 import { wrapPythonCode, wrapJavaScriptCode, normalizeLanguage } from "@/lib/execution/executor";
 
 export const runtime = "nodejs";
+export const maxDuration = 60;
 
 
 export async function POST(request: NextRequest) {
@@ -21,11 +23,11 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
         }
 
-        // 1. Fetch Session and Test Info
-        // Loose typing at the Supabase boundary: the embedded query shape is
-        // validated by the checks below rather than by generated generics.
+        // 1. Fetch Session and Test Info (use service_role admin client after
+        // verifying user ownership so column-level answer_key protection and
+        // grading-field triggers in security_hardening_migration.sql work).
         // eslint-disable-next-line @typescript-eslint/no-explicit-any -- untyped embedded select
-        const sb = supabase as any;
+        const sb = createAdminClient() as any;
         const { data: sessionData, error: sessionError } = await sb.from("test_sessions").select("test_id, student_id, tests(generation_type)").eq("id", session_id).single();
 
         if (sessionError || !sessionData) {

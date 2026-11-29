@@ -1,5 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 export async function GET() {
     return NextResponse.json(
@@ -17,13 +18,20 @@ export async function POST(request: NextRequest) {
     }
 
     const body = await request.json().catch(() => ({})) as { accessCode?: string };
-    const expectedCode = process.env.TEACHER_ACCESS_CODE || "TEACHER2026";
+    const expectedCode = process.env.TEACHER_ACCESS_CODE;
+    if (!expectedCode) {
+        return NextResponse.json(
+            { error: "Teacher elevation is not configured on this server." },
+            { status: 503 }
+        );
+    }
     if (!body.accessCode || body.accessCode !== expectedCode) {
         return NextResponse.json({ error: "Invalid Teacher Access Code" }, { status: 403 });
     }
 
+    const admin = createAdminClient();
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- profiles.role is missing from generated Database types
-    const { error } = await (supabase as any)
+    const { error } = await (admin as any)
         .from("profiles")
         .update({ role: "teacher" })
         .eq("id", user.id);

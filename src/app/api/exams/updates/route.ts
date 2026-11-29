@@ -1,7 +1,11 @@
 // Exam Updates API - AI-Generated exam timeline and notifications
 
 import { NextRequest, NextResponse } from "next/server";
+import { createClient } from "@/lib/supabase/server";
 import { groq, AI_MODEL } from "@/lib/groq/client";
+
+export const runtime = "nodejs";
+export const maxDuration = 60;
 
 
 interface ExamUpdate {
@@ -13,6 +17,12 @@ interface ExamUpdate {
 
 export async function POST(request: NextRequest) {
     try {
+        const supabase = await createClient();
+        const { data: { user } } = await supabase.auth.getUser();
+        if (!user) {
+            return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+        }
+
         const { examName, examFullName, conductingBody, frequency } = await request.json();
 
         if (!examName) {

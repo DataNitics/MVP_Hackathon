@@ -2,9 +2,11 @@
 // Runs actual test cases with robust comparison using backend execution service
 
 import { NextRequest, NextResponse } from "next/server";
+import { createClient } from "@/lib/supabase/server";
 import { executeCodeViaBackend } from "@/lib/backends/execution-service";
 
 export const runtime = "nodejs";
+export const maxDuration = 60;
 
 interface TestCase {
     input: string;
@@ -67,6 +69,12 @@ function outputsMatch(actual: string, expected: string): boolean {
 
 export async function POST(request: NextRequest) {
     try {
+        const supabase = await createClient();
+        const { data: { user } } = await supabase.auth.getUser();
+        if (!user) {
+            return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+        }
+
         const body: VerifyRequest = await request.json();
         const { code, language, test_cases } = body;
 

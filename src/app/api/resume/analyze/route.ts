@@ -3,6 +3,7 @@
 // Vercel-compatible: Uses unpdf for text PDFs, OCR.space for image-based PDFs/images
 
 import { NextResponse } from "next/server";
+import { createClient } from "@/lib/supabase/server";
 import { groq, AI_MODEL } from "@/lib/groq/client";
 import { extractText, getDocumentProxy } from "unpdf";
 
@@ -79,6 +80,12 @@ async function extractTextWithOCR(file: File): Promise<string> {
 
 export async function POST(req: Request) {
     try {
+        const supabase = await createClient();
+        const { data: { user } } = await supabase.auth.getUser();
+        if (!user) {
+            return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+        }
+
         // 1. Parse FormData
         const formData = await req.formData();
         const file = formData.get("file") as File | null;

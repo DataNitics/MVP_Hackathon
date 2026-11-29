@@ -7,6 +7,9 @@ import { createClient } from "@/lib/supabase/server";
 import { acquireAiSlot, rateLimit, LIMITS } from "@/lib/ai/limits";
 import { requestIdentifier, clientIp } from "@/lib/ai/identify";
 
+export const runtime = "nodejs";
+export const maxDuration = 60;
+
 export async function GET(request: NextRequest) {
     try {
         // Rate limit; if the AI is rate-limited/busy, fall back to static data

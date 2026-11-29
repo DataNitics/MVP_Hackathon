@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 const teacherSignupSchema = z.object({
     email: z.string().email("Please enter a valid email address"),
@@ -21,7 +22,13 @@ export async function POST(request: NextRequest) {
             );
         }
 
-        const expectedCode = process.env.TEACHER_ACCESS_CODE || "TEACHER2026";
+        const expectedCode = process.env.TEACHER_ACCESS_CODE;
+        if (!expectedCode) {
+            return NextResponse.json(
+                { error: "Teacher signup is not configured on this server." },
+                { status: 503 }
+            );
+        }
         if (parsed.data.accessCode !== expectedCode) {
             return NextResponse.json(
                 { error: "Invalid Teacher Access Code" },
@@ -43,6 +50,16 @@ export async function POST(request: NextRequest) {
 
         if (error) {
             return NextResponse.json({ error: error.message }, { status: 400 });
+        }
+
+        // Ensure profiles.role is set to 'teacher' via service_role even when
+        // handle_new_user() defaults new profiles to 'student'.
+        if (data.user?.id) {
+            const admin = createAdminClient();
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any -- profiles.role missing from generated types
+            await (admin as any)
+                .from("profiles")
+                .upsert({ id: data.user.id, email: parsed.data.email, full_name: parsed.data.fullName, role: "teacher" }, { onConflict: "id" });
         }
 
         return NextResponse.json({

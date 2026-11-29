@@ -1,0 +1,14 @@
+# Exclude self-hosted Docker/Supabase/Judge0 stack from Vercel uploads
+server/
+
+# Exclude local Python RAG / MCP / ChromaDB artifacts
+.chroma_db/
+knowledge/*.py
+knowledge/__pycache__/
+
+# Exclude tests and local docs from Vercel deployment bundle
+tests/
+docs/
+*.md
+!README.md
+!knowledge/**/*.md

@@ -52,11 +52,30 @@ Thumbs.db
 *.tmp.txt
 lint-log.tmp.txt
 
-# QA reports, diagnostic notes & local setup docs (keep README.md and code)
+# QA reports, diagnostic notes & internal development docs (keep public README.md and code)
 PHASE_*.md
+CAREERPATH_*.md
 *_QA_REPORT.md
 *_ROOT_CAUSE.md
 SETUP.md
+AGENTS.md
+CHANGELOG.md
+CHATGPT_CONTEXT.md
+CLAUDE.md
+DEPLOY.md
+GEMINI.md
+PENDING_TASKS.md
+PROJECT_WRITEUP.md
+RUNBOOK.md
+SERVER_DEPLOYMENT_GUIDE.md
+SERVER_DEV_README.md
+TESTING_REPORT.md
+docs/CLAUDE_REVIEW.md
+docs/IMPLEMENTATION_PLAN.md
+docs/PROJECT_AUDIT.md
+docs/ROADMAP.md
+docs/SECURITY_AUDIT.md
+docs/TEST_REPORT.md
 supabase/grants_diagnostic.sql
 supabase/grants_fix.sql
 

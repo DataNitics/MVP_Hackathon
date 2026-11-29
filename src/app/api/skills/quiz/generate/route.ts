@@ -4,9 +4,11 @@ import { acquireAiSlot, rateLimit, LIMITS } from "@/lib/ai/limits";
 import { requestIdentifier, clientIp } from "@/lib/ai/identify";
 import { dedupeQuestions } from "@/lib/ai/dedupe";
 import { newRequestId, logError } from "@/lib/obs/request-id";
+import { createClient } from "@/lib/supabase/server";
 import { z } from "zod";
 
 export const runtime = "nodejs";
+export const maxDuration = 60;
 
 const questionSchema = z.object({
     id: z.number().optional(),
@@ -28,6 +30,11 @@ const tolerantSchema = z.preprocess(
 
 export async function POST(request: NextRequest) {
     const requestId = newRequestId();
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) {
+        return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
     const identifier = await requestIdentifier(request).catch(() => `ip:${clientIp(request)}`);
     const rl = rateLimit(identifier, LIMITS.AI_PER_MINUTE);
     if (!rl.allowed) {

@@ -7,8 +7,13 @@ import type { NextConfig } from "next";
 const INTERNAL = process.env.SUPABASE_INTERNAL_URL ?? "http://localhost:54321";
 
 const nextConfig: NextConfig = {
-  output: "standalone",
-  serverExternalPackages: ["pdf-parse"],
+  // Use standalone output only when explicitly requested (e.g. Docker self-hosting);
+  // Vercel handles standard Next.js serverless output natively.
+  ...(process.env.NEXT_OUTPUT_STANDALONE === "1" ? { output: "standalone" } : {}),
+  // Ensure Personal AI Brain knowledge Markdown files are bundled with /api/knowledge/*
+  outputFileTracingIncludes: {
+    "/api/knowledge/**": ["./knowledge/**/*.md"],
+  },
   // SINGLE-PORT ACCESS: students only ever need the app port. The browser's
   // Supabase client uses the RELATIVE url /supa (see env.campus.template), and
   // these rewrites forward it to the real gateway on localhost. This also

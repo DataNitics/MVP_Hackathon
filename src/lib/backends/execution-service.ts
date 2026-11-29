@@ -488,31 +488,35 @@ export async function executeCodeViaBackend(
         if (finalResult) return finalResult;
     }
 
-    // Fallback to native execution if remote providers fail
-    console.log("[ExecutionService] Trying native execution fallback...");
+    // Fallback to native execution if remote providers fail (disabled on Vercel
+    // serverless where running arbitrary child processes via execSync is unsafe
+    // and local compilers like python/javac are unavailable).
+    if (process.env.VERCEL !== "1") {
+        console.log("[ExecutionService] Trying native execution fallback...");
 
-    // For JavaScript/TypeScript, use native Node.js execution
-    if (langKey === "javascript" || langKey === "js" || langKey === "typescript") {
-        console.log("[ExecutionService] Trying native JavaScript execution...");
-        const nativeResult = await executeJavaScriptNative(code, stdin);
-        if (nativeResult && nativeResult.success) return nativeResult;
-        if (nativeResult) considerFailure(nativeResult);
-    }
+        // For JavaScript/TypeScript, use native Node.js execution
+        if (langKey === "javascript" || langKey === "js" || langKey === "typescript") {
+            console.log("[ExecutionService] Trying native JavaScript execution...");
+            const nativeResult = await executeJavaScriptNative(code, stdin);
+            if (nativeResult && nativeResult.success) return nativeResult;
+            if (nativeResult) considerFailure(nativeResult);
+        }
 
-    // For Python, try native execution
-    if (langKey === "python" || langKey === "py") {
-        console.log("[ExecutionService] Trying native Python execution...");
-        const nativeResult = await executePythonNative(code, stdin);
-        if (nativeResult && nativeResult.success) return nativeResult;
-        if (nativeResult) considerFailure(nativeResult);
-    }
+        // For Python, try native execution
+        if (langKey === "python" || langKey === "py") {
+            console.log("[ExecutionService] Trying native Python execution...");
+            const nativeResult = await executePythonNative(code, stdin);
+            if (nativeResult && nativeResult.success) return nativeResult;
+            if (nativeResult) considerFailure(nativeResult);
+        }
 
-    // For Java, try native execution
-    if (langKey === "java") {
-        console.log("[ExecutionService] Trying native Java execution...");
-        const nativeResult = await executeJavaNative(code, stdin);
-        if (nativeResult && nativeResult.success) return nativeResult;
-        if (nativeResult) considerFailure(nativeResult);
+        // For Java, try native execution
+        if (langKey === "java") {
+            console.log("[ExecutionService] Trying native Java execution...");
+            const nativeResult = await executeJavaNative(code, stdin);
+            if (nativeResult && nativeResult.success) return nativeResult;
+            if (nativeResult) considerFailure(nativeResult);
+        }
     }
 
     // Try Judge0 as last fallback

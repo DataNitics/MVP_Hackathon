@@ -8,6 +8,9 @@ import { acquireAiSlot, rateLimit, LIMITS } from "@/lib/ai/limits";
 import { requestIdentifier, clientIp } from "@/lib/ai/identify";
 import { newRequestId, logError } from "@/lib/obs/request-id";
 
+export const runtime = "nodejs";
+export const maxDuration = 60;
+
 interface UserContext {
     name?: string;
     email?: string;

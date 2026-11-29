@@ -11,6 +11,9 @@ import {
 } from "@/lib/tavily/client";
 import { acquireAiSlot } from "@/lib/ai/limits";
 
+export const runtime = "nodejs";
+export const maxDuration = 60;
+
 
 // Generate AI-based career insights when Tavily fails
 async function generateAICareerInsights(careerName: string) {
