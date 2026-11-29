@@ -93,10 +93,40 @@ def safe_path(relative_path: str) -> Path | None:
 # Knowledge Operations
 # ─────────────────────────────────────────────────────────────────────────────
 
+def _try_rag_search(query: str, category: str | None = None) -> list[dict] | None:
+    """Use ChromaDB semantic search when indexed and dependencies are installed."""
+    chroma_dir = KNOWLEDGE_BASE_PATH / ".chroma_db"
+    if not chroma_dir.is_dir():
+        return None
+    try:
+        if str(_script_dir) not in sys.path:
+            sys.path.insert(0, str(_script_dir))
+        from rag_pipeline import KnowledgeRAG
+
+        rag = KnowledgeRAG()
+        hits = rag.query(query, n_results=8, category_filter=category if category in VALID_CATEGORIES else None)
+        if not hits:
+            return None
+        return [
+            {
+                "file": h.get("file", ""),
+                "category": h.get("category", ""),
+                "path": h.get("source", ""),
+                "excerpt": h.get("text", ""),
+                "score": h.get("score", 0.0),
+                "occurrences": 1,
+            }
+            for h in hits
+        ]
+    except Exception as exc:
+        logger.debug(f"RAG search unavailable, falling back to keyword search: {exc}")
+        return None
+
+
 def search_knowledge_files(query: str, category: str | None = None) -> list[dict]:
     """
     Search knowledge files for a query string.
-    Returns a list of matches with file name, category, and excerpt.
+    Uses semantic RAG search when indexed, otherwise falls back to keyword search.
     
     Args:
         query: Search term (case-insensitive)
@@ -107,6 +137,10 @@ def search_knowledge_files(query: str, category: str | None = None) -> list[dict
     """
     if not query or len(query.strip()) < 2:
         return [{"error": "Query must be at least 2 characters"}]
+
+    rag_results = _try_rag_search(query.strip(), category)
+    if rag_results is not None:
+        return rag_results
 
     query_lower = query.lower().strip()
     results = []

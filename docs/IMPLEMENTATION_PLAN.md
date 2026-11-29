@@ -33,68 +33,66 @@
 
 ---
 
-## Phase 2: Remaining Knowledge Files (Next)
+## Phase 2: Remaining Knowledge Files & Docs (Completed ✅)
 
 | Task | Status | Priority |
 |---|---|---|
-| `knowledge/technical/ai_fundamentals.md` | 🔵 Pending | Medium |
-| `knowledge/technical/llms.md` | 🔵 Pending | Medium |
-| `knowledge/technical/vector_databases.md` | 🔵 Pending | Medium |
-| `knowledge/technical/multi_agent_systems.md` | 🔵 Pending | Medium |
-| `knowledge/technical/model_evaluation.md` | 🔵 Pending | Medium |
-| `knowledge/technical/inference_optimization.md` | 🔵 Pending | Low |
-| `knowledge/projects/future_projects.md` | 🔵 Pending | Low |
-| `knowledge/experiments/experiments.md` | 🔵 Pending | Low |
-| `knowledge/decisions/architecture_decisions.md` | 🔵 Pending | Medium |
-| `docs/SECURITY_AUDIT.md` | 🔵 Pending | Medium |
-| `docs/ROADMAP.md` | 🔵 Pending | Medium |
-| `docs/USER_GUIDE.md` | 🔵 Pending | Medium |
-| `docs/CLAUDE_REVIEW.md` | 🔵 Pending | Medium |
+| `knowledge/technical/ai_fundamentals.md` | ✅ Done | Medium |
+| `knowledge/technical/llms.md` | ✅ Done | Medium |
+| `knowledge/technical/vector_databases.md` | ✅ Done | Medium |
+| `knowledge/technical/multi_agent_systems.md` | ✅ Done | Medium |
+| `knowledge/technical/model_evaluation.md` | ✅ Done | Medium |
+| `knowledge/technical/inference_optimization.md` | ✅ Done | Low |
+| `knowledge/projects/future_projects.md` | ✅ Done | Low |
+| `knowledge/experiments/experiments.md` | ✅ Done | Low |
+| `knowledge/decisions/architecture_decisions.md` | ✅ Done | Medium |
+| `docs/SECURITY_AUDIT.md` | ✅ Done | Medium |
+| `docs/ROADMAP.md` | ✅ Done | Medium |
+| `docs/USER_GUIDE.md` | ✅ Done | Medium |
+| `docs/CLAUDE_REVIEW.md` | ✅ Done | Medium |
 
 ---
 
-## Phase 3: RAG Implementation (Technical)
+## Phase 3: RAG Implementation (Code Complete — Indexing Pending Python Deps)
 
 | Task | Status | Priority |
 |---|---|---|
-| Install sentence-transformers | 🔵 Pending | High |
-| Build chunking utilities | 🔵 Pending | High |
-| Build embedding pipeline | 🔵 Pending | High |
-| ChromaDB integration | 🔵 Pending | High |
+| Install sentence-transformers & chromadb | 🔵 Pending | High |
+| Build chunking utilities | ✅ Done | High (`knowledge/rag_pipeline.py`) |
+| Build embedding pipeline | ✅ Done | High (`knowledge/rag_pipeline.py`) |
+| ChromaDB integration | ✅ Done | High (`knowledge/rag_pipeline.py`) |
 | pgvector alternative setup | 🔵 Pending | Medium |
-| Retrieval function | 🔵 Pending | High |
+| Retrieval function | ✅ Done | High (`KnowledgeRAG.query`) |
 | Reranking (optional) | 🔵 Pending | Low |
 | RAG evaluation test set | 🔵 Pending | Medium |
 
 ---
 
-## Phase 4: MCP Server
+## Phase 4: MCP Server (Implemented & Verified ✅)
 
 | Task | Status | Priority |
 |---|---|---|
-| Install MCP Python SDK | 🔵 Pending | High |
-| Implement server.py | 🔵 Pending | High |
-| `search_knowledge` tool | 🔵 Pending | High |
-| `get_profile` tool | 🔵 Pending | High |
-| `get_learning_history` tool | 🔵 Pending | Medium |
-| `get_project_info` tool | 🔵 Pending | Medium |
-| Resource definitions | 🔵 Pending | Medium |
+| Implement `knowledge/mcp_server.py` (pure stdio JSON-RPC + Windows fix) | ✅ Done | High |
+| `search_knowledge` tool (with optional RAG fallback) | ✅ Done | High |
+| `get_profile_summary` tool | ✅ Done | High |
+| `list_knowledge_files` tool | ✅ Done | Medium |
+| `read_knowledge_file` tool (path traversal guarded) | ✅ Done | Medium |
+| Resource definitions (23 resources) | ✅ Done | Medium |
 | Write tools with approval | 🔵 Pending | Low |
-| Claude Desktop config | 🔵 Pending | Medium |
+| Claude Desktop config | 🔵 Pending | Medium (user local config) |
 
 ---
 
-## Phase 5: Multi-Model Integration
+## Phase 5: Multi-Model Integration (Core Complete ✅)
 
 | Task | Status | Priority |
 |---|---|---|
-| Provider abstraction layer | 🔵 Pending | Medium |
-| OpenAI provider | 🔵 Pending | Medium |
-| Anthropic provider | 🔵 Pending | Medium |
-| Gemini provider | 🔵 Pending | Medium |
-| Ollama provider | 🔵 Pending | High |
+| Provider abstraction layer (`src/lib/ai/provider.ts`) | ✅ Done | Medium |
+| OpenAI-compatible provider (Groq, vLLM, OpenAI, DeepSeek) | ✅ Done | Medium |
+| Ollama provider | ✅ Done | High |
+| Connection testing (`/api/knowledge/providers/test`) | ✅ Done | Medium |
 | Provider configuration UI | 🔵 Pending | Low |
-| Connection testing | 🔵 Pending | Medium |
+| `/brain` Knowledge Browser UI (with `react-markdown`) | ✅ Done | High |
 
 ---
 

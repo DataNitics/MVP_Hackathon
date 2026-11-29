@@ -4,11 +4,13 @@
 
 ## Current Test Status
 
-**Framework:** Vitest 5  
-**Total tests:** 21  
-**Passing:** 21  
+**Framework:** Vitest 5.0.2  
+**Total tests:** 44  
+**Passing:** 44  
 **Failing:** 0  
-**Coverage:** Partial (utility functions)  
+**TypeScript check (`npx tsc --noEmit`):** 0 errors  
+**MCP Server stdio smoke test:** Verified (`initialize`, `tools/list`, `list_knowledge_files`, `get_profile_summary`, `search_knowledge`, `read_knowledge_file` + path traversal guard)  
+**Coverage:** Partial (AI utilities, Multi-model provider, Knowledge API routes)  
 
 ---
 
@@ -49,6 +51,28 @@ Tests for `src/lib/ai/structured.ts` — structured AI output with Zod validatio
 | retries on parse failure | ✅ Pass | Failed parse triggers retry |
 | handles guided_json mode | ✅ Pass | vLLM-specific guided output |
 | returns typed result | ✅ Pass | TypeScript type safety verified |
+
+### `tests/provider.test.ts` (12 tests)
+
+Tests for `src/lib/ai/provider.ts` — multi-model provider abstraction, Zod schema validation, Ollama & OpenAI-compatible clients, and env var resolution.
+
+| Test | Status | Description |
+|---|---|---|
+| `AIProviderConfigSchema` validation & defaults | ✅ Pass | Validates OpenAI-compatible and Ollama configs |
+| `createProvider` name inference & completion | ✅ Pass | Infers Groq/OpenAI/DeepSeek/Custom and mocks `/chat/completions` |
+| `OllamaProvider.testConnection` | ✅ Pass | Verifies `/api/tags` model availability check |
+| `createDefaultProvider` priority order | ✅ Pass | Tests OLLAMA_MODEL -> AI_BASE_URL -> GROQ_API_KEY -> OPENAI_API_KEY fallback |
+
+### `tests/knowledge-api.test.ts` (11 tests)
+
+Tests for `/api/knowledge/list`, `/api/knowledge/file`, and `/api/knowledge/search` with mocked Supabase auth.
+
+| Test | Status | Description |
+|---|---|---|
+| Auth enforcement | ✅ Pass | All 3 routes return 401 when unauthenticated |
+| `/api/knowledge/list` | ✅ Pass | Lists files, filters by category, rejects invalid category (400) |
+| `/api/knowledge/file` path traversal guard | ✅ Pass | Blocks `../`, `/etc/passwd`, non-`.md`, invalid category (400), returns 404 on missing |
+| `/api/knowledge/search` | ✅ Pass | Rejects short queries (`< 2` chars), returns ranked keyword matches |
 
 ---
 
