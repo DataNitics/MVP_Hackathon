@@ -17,42 +17,39 @@ export default function TestWaitingRoom() {
 
         const init = async () => {
             const { createClient } = await import("@/lib/supabase/client");
+            const { joinTestByCode } = await import("@/lib/tests/join");
             const supabase = createClient();
 
-            // Fetch test details initially
-            const { data: testData, error: testError } = await supabase
-                .from("tests")
-                .select("id, status")
-                .eq("code", code)
-                .single();
-
-            if (testError || !testData) {
-                router.push('/test');
+            // Ensure caller is authenticated and enrolled via secure RPC before polling
+            const joined = await joinTestByCode(supabase, code);
+            if (!joined.ok || !joined.test_id) {
+                router.push(joined.error === "Unauthorized" ? "/login" : "/test");
                 return;
             }
 
-            setTestId(testData.id);
+            const enrolledTestId = joined.test_id;
+            setTestId(enrolledTestId);
 
-            if (testData.status === 'started') {
+            if (joined.test_status === "started") {
                 router.push(`/test/${code}/session`);
                 return;
             }
-            
+
             const fetchStatus = async () => {
                 // Fetch student count
                 const { count } = await supabase
                     .from("test_sessions")
-                    .select("*", { count: 'exact', head: true })
-                    .eq("test_id", testData.id)
+                    .select("*", { count: "exact", head: true })
+                    .eq("test_id", enrolledTestId)
                     .eq("status", "joined");
-                
+
                 if (count !== null) setStudentCount(count);
 
-                // Fetch test status
+                // Fetch test status (allowed by RLS because student has an enrolled session)
                 const { data: currentTest } = await supabase
                     .from("tests")
                     .select("status")
-                    .eq("id", testData.id)
+                    .eq("id", enrolledTestId)
                     .single();
                 
                 if (currentTest?.status === 'started') {
@@ -66,7 +63,7 @@ export default function TestWaitingRoom() {
                     const { data: mySession } = await supabase
                         .from("test_sessions")
                         .select("status")
-                        .eq("test_id", testData.id)
+                        .eq("test_id", enrolledTestId)
                         .eq("student_id", userData.user.id)
                         .single();
 

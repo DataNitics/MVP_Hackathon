@@ -24,74 +24,23 @@ export default function TestJoinPage() {
         setIsLoading(true);
 
         try {
-            // Check if test exists
             const { createClient } = await import("@/lib/supabase/client");
+            const { joinTestByCode } = await import("@/lib/tests/join");
             const supabase = createClient();
 
-            const { data, error: fetchError } = await supabase
-                .from("tests")
-                .select("id, status, configuration")
-                .eq("code", code.toUpperCase())
-                .single();
-
-            if (fetchError || !data) {
-                setError("Test not found. Please check your code.");
-                return;
-            }
-
-            if (data.status === 'completed') {
-                setError("This test has already been completed.");
-                return;
-            }
-
-            // Create session
-            const { data: userData } = await supabase.auth.getUser();
-            if (!userData.user) {
-                router.push('/login');
-                return;
-            }
-
-            // Check for existing session first
-            const { data: existingSession } = await supabase
-                .from("test_sessions")
-                .select("id, status, completed_at")
-                .eq("test_id", data.id)
-                .eq("student_id", userData.user.id)
-                .single();
-                
-            if (existingSession) {
-                const isUnbanned = data.configuration?.unbanned?.includes(userData.user.id);
-                
-                if (existingSession.status === 'completed' && !existingSession.completed_at) {
-                    if (!isUnbanned) {
-                        setError("You have been blocked from this test due to malpractice.");
-                        return;
-                    } else {
-                        // Student is unbanned! They update their own session status (RLS allows this)
-                        await supabase.from("test_sessions").update({ status: 'in_progress', completed_at: null }).eq('id', existingSession.id);
-                    }
-                } else if (existingSession.status === 'completed' && existingSession.completed_at) {
-                    setError("You have already completed this test.");
+            const result = await joinTestByCode(supabase, code);
+            if (!result.ok) {
+                if (result.error === "Unauthorized") {
+                    router.push("/login");
                     return;
                 }
-                // If in_progress or joined, they can proceed
-            } else {
-                const { error: sessionError } = await supabase
-                    .from("test_sessions")
-                    .insert({
-                        test_id: data.id,
-                        student_id: userData.user.id,
-                        status: 'joined'
-                    });
-
-                if (sessionError) {
-                     throw sessionError;
-                }
+                setError(result.error || "An error occurred while joining the test.");
+                return;
             }
 
-            router.push(`/test/${code.toUpperCase()}`);
+            router.push(`/test/${code.trim().toUpperCase()}`);
 
-        } catch (err: any) {
+        } catch (err: unknown) {
             console.error(err);
             setError("An error occurred while joining the test.");
         } finally {

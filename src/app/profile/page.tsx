@@ -360,7 +360,6 @@ export default function ProfilePage() {
                 father_phone: editForm.father_phone || null,
                 mother_phone: editForm.mother_phone || null,
                 faculty_advisor_name: editForm.faculty_advisor_name || null,
-                faculty_advisor_email: editForm.faculty_advisor_email || null,
                 tenth_marks: editForm.tenth_marks || null,
                 twelfth_marks: editForm.twelfth_marks || null,
                 updated_at: new Date().toISOString(),
@@ -760,11 +759,12 @@ export default function ProfilePage() {
                                                     />
                                                 </div>
                                                 <div>
-                                                    <label className="text-sm font-medium mb-1 block">FA Email <span className="text-muted-foreground text-xs">(Optional)</span></label>
+                                                    <label className="text-sm font-medium mb-1 block">FA Email <span className="text-muted-foreground text-xs">(Managed by institution)</span></label>
                                                     <Input
                                                         type="email"
                                                         value={editForm.faculty_advisor_email}
-                                                        onChange={(e) => setEditForm({ ...editForm, faculty_advisor_email: e.target.value })}
+                                                        readOnly
+                                                        disabled
                                                         placeholder="advisor@college.edu"
                                                     />
                                                 </div>
