@@ -1,0 +1,20 @@
+# Personal AI Brain — Requirements
+# Install with: pip install -r knowledge/requirements.txt
+
+# MCP Server
+mcp>=1.0.0
+
+# RAG Pipeline — Embedding Model
+sentence-transformers>=3.0.0
+
+# RAG Pipeline — Vector Store
+chromadb>=0.5.0
+
+# Optional: PDF parsing for importing documents
+pypdf>=4.0.0
+
+# Optional: DOCX importing
+python-docx>=1.0.0
+
+# Optional: Faster tokenization
+tiktoken>=0.7.0
