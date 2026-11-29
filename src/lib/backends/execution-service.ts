@@ -352,8 +352,8 @@ async function executeWandbox(code: string, language: string, stdin: string = ""
     try {
         // Wandbox compiler IDs from https://wandbox.org/api/list.json
         const wandboxLanguages: Record<string, string> = {
-            python: "cpython-3.12.7",
-            python3: "cpython-3.12.7",
+            python: "cpython-3.12.16",
+            python3: "cpython-3.12.16",
             javascript: "nodejs-20.17.0",
             js: "nodejs-20.17.0",
             java: "openjdk-jdk-21+35",

@@ -4,6 +4,7 @@
 
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { recordActivity, getActivityStats } from "@/lib/activity";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
@@ -52,8 +53,9 @@ export default function DashboardPage() {
             setUser(user);
 
             if (user) {
-                // Fetch real stats
-                const [challengesRes, gapRes] = await Promise.all([
+                // Record today's activity & fetch real stats
+                await recordActivity(supabase, user.id);
+                const [challengesRes, gapRes, activityStats] = await Promise.all([
                     supabase
                         .from("coding_submissions")
                         .select("id")
@@ -66,12 +68,13 @@ export default function DashboardPage() {
                         .order("created_at", { ascending: false })
                         .limit(1)
                         .single(),
+                    getActivityStats(supabase, user.id),
                 ]);
 
                 setStats({
                     challengesSolved: challengesRes.data?.length || 0,
                     readinessScore: gapRes.data?.readiness_score || 0,
-                    currentStreak: 5, // Could be from user_activity table
+                    currentStreak: activityStats.currentStreak,
                 });
             }
 

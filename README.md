@@ -13,9 +13,9 @@
 
 | Resource | Link |
 |---|---|
-| **Live Website** | `[TBD — Add Vercel Production URL]` |
+| **Live Website** | http://mvp-hackathon-ashy.vercel.app/ |
 | **GitHub Repository** | https://github.com/DataNitics/MVP_Hackathon |
-| **Demo Video / Walkthrough** | `[TBD — Add Screen Recording / Demo URL]` |
+| **Demo Video / Walkthrough** | https://drive.google.com/drive/folders/1-OygEs2wUkfU6M9aNHE-uTUtVLemgusg?usp=sharing |
 
 ---
 

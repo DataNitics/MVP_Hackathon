@@ -40,6 +40,12 @@ function resolveAnswerValue(question: any, value: unknown): string {
 
 export async function POST(request: NextRequest) {
     try {
+        const supabase = await createClient();
+        const { data: { user } } = await supabase.auth.getUser();
+        if (!user) {
+            return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+        }
+
         const { career, answers, questions } = await request.json(); // answers: { qId: answerString }
 
         if (!career || !answers || !questions) {
@@ -161,22 +167,17 @@ export async function POST(request: NextRequest) {
 
         // Save to Supabase (with error handling to not block response)
         try {
-            const supabase = await createClient();
-            const { data: { user } } = await supabase.auth.getUser();
-
-            if (user) {
-                // Save Skills Gap Analysis
-                // eslint-disable-next-line @typescript-eslint/no-explicit-any -- untyped insert payload
-                await (supabase.from("skills_gap_analysis") as any).insert({
-                    user_id: user.id,
-                    session_id: "current",
-                    target_career: career,
-                    readiness_score: finalResult.score,
-                    gap_analysis: finalResult.gap_analysis,
-                    // metrics column does not exist in DB
-                    created_at: new Date().toISOString(),
-                });
-            }
+            // Save Skills Gap Analysis
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any -- untyped insert payload
+            await (supabase.from("skills_gap_analysis") as any).insert({
+                user_id: user.id,
+                session_id: "current",
+                target_career: career,
+                readiness_score: finalResult.score,
+                gap_analysis: finalResult.gap_analysis,
+                // metrics column does not exist in DB
+                created_at: new Date().toISOString(),
+            });
         } catch (dbError) {
             console.error("Database Save Error:", dbError);
         }

@@ -80,6 +80,14 @@ export async function generateStructured<T>(opts: StructuredOptions<T>): Promise
     const guided = isSelfHostedAI && jsonSchema ? { guided_json: jsonSchema } : {};
 
     let conversation = [...messages];
+    // Groq Cloud rejects response_format: { type: "json_object" } unless
+    // "json" appears in the messages. Ensure it is always present.
+    if (!isSelfHostedAI && !conversation.some((m) => /\bjson\b/i.test(m.content))) {
+        conversation = [
+            { role: "system", content: "Respond with valid JSON only." },
+            ...conversation,
+        ];
+    }
     let lastError: unknown = null;
 
     for (let attempt = 0; attempt <= retries; attempt++) {
