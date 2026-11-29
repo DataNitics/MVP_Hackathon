@@ -179,7 +179,7 @@ export default function ExamsPage() {
             case "admit_card":
                 return "bg-blue-500";
             case "result":
-                return "bg-violet-500";
+                return "bg-primary";
             case "counselling":
                 return "bg-amber-500";
             default:
@@ -194,7 +194,7 @@ export default function ExamsPage() {
             case "admit_card":
                 return "bg-blue-500/20 text-blue-600";
             case "result":
-                return "bg-violet-500/20 text-violet-600";
+                return "bg-primary/15 text-primary";
             case "counselling":
                 return "bg-amber-500/20 text-amber-600";
             default:
@@ -253,13 +253,13 @@ export default function ExamsPage() {
                             className={cn(
                                 "p-4 cursor-pointer transition-all",
                                 selectedExam === exam.id
-                                    ? "border-2 border-violet-500 shadow-md"
-                                    : "hover:border-violet-500/50"
+                                    ? "border-2 border-primary/40 shadow-md"
+                                    : "hover:border-primary/40"
                             )}
                             onClick={() => setSelectedExam(exam.id)}
                         >
                             <div className="flex items-start gap-3">
-                                <div className="h-10 w-10 rounded-lg bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center shrink-0">
+                                <div className="h-10 w-10 rounded-lg bg-primary flex items-center justify-center shrink-0">
                                     <GraduationCap className="h-5 w-5 text-white" />
                                 </div>
                                 <div className="min-w-0">
@@ -317,7 +317,7 @@ export default function ExamsPage() {
                             {/* Timeline */}
                             <Card className="p-6">
                                 <div className="flex items-center gap-2 mb-4">
-                                    <Calendar className="h-5 w-5 text-violet-500" />
+                                    <Calendar className="h-5 w-5 text-primary" />
                                     <h3 className="font-semibold">Important Dates & Updates</h3>
                                     <Badge variant="outline" className="ml-auto">
                                         <Sparkles className="h-3 w-3 mr-1" />
@@ -327,7 +327,7 @@ export default function ExamsPage() {
 
                                 {loadingUpdates ? (
                                     <div className="flex items-center justify-center py-8">
-                                        <Loader2 className="h-6 w-6 animate-spin text-violet-500 mr-2" />
+                                        <Loader2 className="h-6 w-6 animate-spin text-primary mr-2" />
                                         <span className="text-muted-foreground">Generating updates...</span>
                                     </div>
                                 ) : updates.length > 0 ? (

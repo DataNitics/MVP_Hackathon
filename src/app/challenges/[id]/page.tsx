@@ -583,7 +583,7 @@ export default function ChallengeDetailPage() {
                                     Close
                                 </Button>
                                 <Button
-                                    className="bg-violet-600 hover:bg-violet-700"
+                                    className="bg-primary hover:bg-primary/90"
                                     onClick={() => {
                                         setShowAnalysis(false);
                                         window.location.href = "/challenges";
@@ -628,9 +628,9 @@ export default function ChallengeDetailPage() {
                                     {challengeHints.map((hint, index) => (
                                         <div
                                             key={index}
-                                            className="rounded-lg border border-violet-500/20 bg-violet-500/5 p-3"
+                                            className="rounded-lg border border-primary/40 bg-accent p-3"
                                         >
-                                            <p className="text-xs text-violet-300 mb-1">Hint {index + 1}</p>
+                                            <p className="text-xs text-primary mb-1">Hint {index + 1}</p>
                                             <p className="text-sm text-foreground leading-relaxed">{hint}</p>
                                         </div>
                                     ))}

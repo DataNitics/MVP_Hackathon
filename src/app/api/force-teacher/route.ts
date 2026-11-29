@@ -1,33 +1,29 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { createServerClient } from "@supabase/ssr";
-import { supabaseUrlForServer } from "@/lib/supabase/url";
+import { createClient } from "@/lib/supabase/server";
 
-export async function GET(request: NextRequest) {
-    const supabase = createServerClient(
-        supabaseUrlForServer(),
-        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-        {
-            cookies: {
-                getAll() {
-                    return request.cookies.getAll();
-                },
-                setAll(cookiesToSet) {
-                    cookiesToSet.forEach(({ name, value, options }) =>
-                        request.cookies.set(name, value)
-                    );
-                },
-            },
-        }
+export async function GET() {
+    return NextResponse.json(
+        { error: "Method Not Allowed. Use POST with a valid teacher access code." },
+        { status: 405 }
     );
+}
 
+export async function POST(request: NextRequest) {
+    const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
 
     if (!user) {
         return NextResponse.json({ error: "Not logged in" }, { status: 401 });
     }
 
-    // Update their own profile to teacher (allowed by RLS because auth.uid() = id)
-    const { error } = await supabase
+    const body = await request.json().catch(() => ({})) as { accessCode?: string };
+    const expectedCode = process.env.TEACHER_ACCESS_CODE || "TEACHER2026";
+    if (!body.accessCode || body.accessCode !== expectedCode) {
+        return NextResponse.json({ error: "Invalid Teacher Access Code" }, { status: 403 });
+    }
+
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- profiles.role is missing from generated Database types
+    const { error } = await (supabase as any)
         .from("profiles")
         .update({ role: "teacher" })
         .eq("id", user.id);
@@ -36,10 +32,9 @@ export async function GET(request: NextRequest) {
         return NextResponse.json({ error: error.message }, { status: 500 });
     }
 
-    // Also update user metadata just to be thorough
     await supabase.auth.updateUser({
-        data: { role: "teacher" }
+        data: { role: "teacher" },
     });
 
-    return NextResponse.redirect(new URL("/teacher", request.url));
+    return NextResponse.json({ ok: true, redirectTo: "/teacher" });
 }

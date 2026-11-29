@@ -16,6 +16,10 @@ export async function POST(request: NextRequest) {
         }
 
         const supabase = await createClient();
+        const { data: { user } } = await supabase.auth.getUser();
+        if (!user) {
+            return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+        }
 
         // 1. Fetch Session and Test Info
         // Loose typing at the Supabase boundary: the embedded query shape is
@@ -26,6 +30,10 @@ export async function POST(request: NextRequest) {
 
         if (sessionError || !sessionData) {
             return NextResponse.json({ error: "Session not found" }, { status: 404 });
+        }
+
+        if (sessionData.student_id !== user.id) {
+            return NextResponse.json({ error: "Forbidden" }, { status: 403 });
         }
 
         const { test_id, student_id } = sessionData;

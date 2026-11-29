@@ -4,8 +4,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { QueryProvider } from "@/components/providers/query-provider";
-import { Header } from "@/components/layout/header";
-import { BubbleAnimation } from "@/components/background/bubble-animation";
+import { AppShell } from "@/components/layout/app-shell";
 import { Toaster } from "@/components/ui/sonner";
 
 // next/font/google (Inter) has been replaced with a CSS system-font stack
@@ -46,16 +45,12 @@ export default function RootLayout({
       <body className="font-sans antialiased" suppressHydrationWarning>
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
+          defaultTheme="light"
           enableSystem
           disableTransitionOnChange
         >
           <QueryProvider>
-            <div className="relative min-h-screen">
-              <BubbleAnimation />
-              <Header />
-              <main className="relative z-10">{children}</main>
-            </div>
+            <AppShell>{children}</AppShell>
             <Toaster position="top-right" richColors />
           </QueryProvider>
         </ThemeProvider>

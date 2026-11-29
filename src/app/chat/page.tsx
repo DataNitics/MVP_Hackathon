@@ -197,8 +197,8 @@ export default function ChatPage() {
                 className="flex items-center justify-between mb-4"
             >
                 <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center shadow-lg">
-                        <Sparkles className="h-5 w-5 text-white" />
+                    <div className="h-10 w-10 rounded-xl bg-accent border border-border flex items-center justify-center">
+                        <Sparkles className="h-5 w-5 text-primary" />
                     </div>
                     <div>
                         <h1 className="font-semibold text-lg">CareerGuide AI</h1>
@@ -215,7 +215,7 @@ export default function ChatPage() {
                         <History className="h-4 w-4 mr-2" />
                         History
                         {sessions.length > 0 && (
-                            <span className="absolute -top-1 -right-1 h-4 w-4 bg-violet-500 text-white text-xs rounded-full flex items-center justify-center">
+                            <span className="absolute -top-1 -right-1 h-4 w-4 bg-primary text-primary-foreground text-xs rounded-full flex items-center justify-center">
                                 {sessions.length}
                             </span>
                         )}
@@ -246,7 +246,7 @@ export default function ChatPage() {
                         <Card className="p-4">
                             <div className="flex items-center justify-between mb-3">
                                 <h3 className="font-medium">Chat History</h3>
-                                <Button size="sm" onClick={startNewChat} className="bg-gradient-to-r from-violet-600 to-indigo-600">
+                                <Button size="sm" onClick={startNewChat}>
                                     <Plus className="h-4 w-4 mr-1" />
                                     New Chat
                                 </Button>
@@ -270,12 +270,12 @@ export default function ChatPage() {
                                             className={cn(
                                                 "p-3 rounded-lg cursor-pointer transition-colors flex items-center gap-3 group",
                                                 currentSessionId === session.id
-                                                    ? "bg-violet-500/10 border border-violet-500/30"
+                                                    ? "bg-accent border border-primary/30"
                                                     : "hover:bg-muted/50"
                                             )}
                                         >
                                             <div className="h-8 w-8 rounded-lg bg-muted flex items-center justify-center shrink-0">
-                                                <MessageSquare className="h-4 w-4 text-violet-500" />
+                                                <MessageSquare className="h-4 w-4 text-primary" />
                                             </div>
                                             <div className="flex-1 min-w-0">
                                                 <p className="text-sm font-medium truncate">
@@ -296,7 +296,7 @@ export default function ChatPage() {
             </AnimatePresence>
 
             {/* Chat Area */}
-            <Card className="flex-1 flex flex-col overflow-hidden border-2">
+            <Card className="flex-1 flex flex-col overflow-hidden border">
                 <div
                     className="flex-1 p-4 overflow-y-auto scroll-smooth"
                     ref={scrollRef}
@@ -308,8 +308,8 @@ export default function ChatPage() {
                                 animate={{ opacity: 1, scale: 1 }}
                                 className="h-full flex flex-col items-center justify-center text-center py-12"
                             >
-                                <div className="h-16 w-16 rounded-2xl bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center mb-4 shadow-lg animate-float">
-                                    <Sparkles className="h-8 w-8 text-white" />
+                                <div className="h-14 w-14 rounded-2xl bg-accent border border-border flex items-center justify-center mb-4">
+                                    <Sparkles className="h-7 w-7 text-primary" />
                                 </div>
                                 <h2 className="text-xl font-semibold mb-2">Welcome to CareerGuide AI</h2>
                                 <p className="text-muted-foreground max-w-md mb-6">
@@ -366,7 +366,7 @@ export default function ChatPage() {
                             type="submit"
                             size="icon"
                             disabled={!input.trim() || isLoading}
-                            className="h-[44px] w-[44px] bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 shrink-0"
+                            className="h-[44px] w-[44px] shrink-0"
                         >
                             {isLoading ? (
                                 <Loader2 className="h-5 w-5 animate-spin" />

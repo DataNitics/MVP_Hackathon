@@ -178,7 +178,7 @@ export default function SkillsPage() {
     if (loading) {
         return (
             <div className="min-h-screen flex items-center justify-center">
-                <Loader2 className="h-8 w-8 animate-spin text-violet-500" />
+                <Loader2 className="h-8 w-8 animate-spin text-primary" />
             </div>
         );
     }
@@ -187,14 +187,14 @@ export default function SkillsPage() {
         return (
             <div className="min-h-screen flex items-center justify-center p-4">
                 <Card className="max-w-md p-8 text-center">
-                    <Brain className="h-16 w-16 mx-auto mb-4 text-violet-500" />
+                    <Brain className="h-16 w-16 mx-auto mb-4 text-primary" />
                     <h2 className="text-xl font-bold mb-2">No Assessment Found</h2>
                     <p className="text-muted-foreground mb-6">
                         Complete the career assessment to receive your personalized skill gap analysis.
                     </p>
                     <Button
                         onClick={() => router.push("/onboarding/career")}
-                        className="bg-gradient-to-r from-violet-600 to-indigo-600"
+                        className="bg-primary"
                     >
                         Start Assessment
                         <ArrowRight className="ml-2 h-4 w-4" />
@@ -232,8 +232,8 @@ export default function SkillsPage() {
                     transition={{ delay: 0.1 }}
                 >
                     <Card className="p-6 text-center">
-                        <div className="h-12 w-12 rounded-full bg-violet-500/10 flex items-center justify-center mx-auto mb-3">
-                            <Sparkles className="h-6 w-6 text-violet-500" />
+                        <div className="h-12 w-12 rounded-full bg-accent flex items-center justify-center mx-auto mb-3">
+                            <Sparkles className="h-6 w-6 text-primary" />
                         </div>
                         <p className="text-sm text-muted-foreground mb-1">Career Knowledge</p>
                         <p className={cn("text-3xl font-bold", getScoreColor(data.scores.career, 10))}>
@@ -263,12 +263,12 @@ export default function SkillsPage() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.3 }}
                 >
-                    <Card className="p-6 text-center bg-gradient-to-br from-violet-500/10 to-indigo-500/10">
-                        <div className="h-12 w-12 rounded-full bg-gradient-to-br from-violet-500 to-indigo-500 flex items-center justify-center mx-auto mb-3">
+                    <Card className="p-6 text-center bg-primary">
+                        <div className="h-12 w-12 rounded-full bg-primary flex items-center justify-center mx-auto mb-3">
                             <Target className="h-6 w-6 text-white" />
                         </div>
                         <p className="text-sm text-muted-foreground mb-1">Readiness Score</p>
-                        <p className="text-3xl font-bold text-violet-600">
+                        <p className="text-3xl font-bold text-primary">
                             {data.analysis.readinessScore}%
                         </p>
                         <Badge variant="secondary" className="mt-2">
@@ -341,7 +341,7 @@ export default function SkillsPage() {
             >
                 <Card className="p-6 mb-8">
                     <div className="flex items-center gap-2 mb-4">
-                        <BarChart3 className="h-5 w-5 text-violet-500" />
+                        <BarChart3 className="h-5 w-5 text-primary" />
                         <h3 className="font-semibold">Gap Analysis</h3>
                     </div>
                     <p className="text-muted-foreground leading-relaxed">
@@ -358,11 +358,11 @@ export default function SkillsPage() {
                 <Card className="p-6 mb-8">
                     <div className="flex justify-between items-center mb-6">
                         <div className="flex items-center gap-2">
-                            <BookOpen className="h-5 w-5 text-violet-500" />
+                            <BookOpen className="h-5 w-5 text-primary" />
                             <h3 className="font-semibold">Learning Roadmap</h3>
                         </div>
                         {data.analysis.roadmap?.totalDuration && (
-                            <Badge variant="secondary" className="bg-violet-500/10 text-violet-600">
+                            <Badge variant="secondary" className="bg-accent text-primary">
                                 {data.analysis.roadmap.totalDuration}
                             </Badge>
                         )}
@@ -370,8 +370,8 @@ export default function SkillsPage() {
 
                     <div className="space-y-0">
                         {(data.analysis.roadmap?.phases || []).map((phase, i) => (
-                            <div key={i} className="relative pl-8 border-l-2 border-violet-200 dark:border-violet-800 pb-8 last:pb-0 last:border-l-0">
-                                <div className="absolute -left-[9px] top-0 h-4 w-4 rounded-full bg-violet-600 ring-4 ring-background" />
+                            <div key={i} className="relative pl-8 border-l-2 border-border pb-8 last:pb-0 last:border-l-0">
+                                <div className="absolute -left-[9px] top-0 h-4 w-4 rounded-full bg-primary ring-4 ring-background" />
 
                                 <div className="mb-3">
                                     <div className="flex items-baseline justify-between">
@@ -410,13 +410,13 @@ export default function SkillsPage() {
                                                     href={res.url}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className="flex items-center justify-between p-3 rounded-md bg-background border hover:border-violet-500/50 hover:shadow-md transition-all text-sm group"
+                                                    className="flex items-center justify-between p-3 rounded-md bg-background border hover:border-primary/40 hover:shadow-md transition-all text-sm group"
                                                 >
                                                     <div className="flex flex-col">
-                                                        <span className="font-medium group-hover:text-violet-600 transition-colors">{res.title}</span>
+                                                        <span className="font-medium group-hover:text-primary transition-colors">{res.title}</span>
                                                         <div className="flex items-center gap-2 text-xs text-muted-foreground mt-0.5">
                                                             {res.provider && (
-                                                                <span className="text-violet-600 font-medium">{res.provider}</span>
+                                                                <span className="text-primary font-medium">{res.provider}</span>
                                                             )}
                                                             <span className="capitalize bg-muted px-1.5 py-0.5 rounded">{res.type}</span>
                                                             <span className={res.cost === "free" ? "text-green-600" : "text-amber-600"}>
@@ -424,7 +424,7 @@ export default function SkillsPage() {
                                                             </span>
                                                         </div>
                                                     </div>
-                                                    <ExternalLink className="h-4 w-4 text-violet-500 opacity-0 group-hover:opacity-100 transition-opacity shrink-0 ml-2" />
+                                                    <ExternalLink className="h-4 w-4 text-primary opacity-0 group-hover:opacity-100 transition-opacity shrink-0 ml-2" />
                                                 </a>
                                             ))}
                                         </div>
@@ -449,7 +449,7 @@ export default function SkillsPage() {
                     </Button>
                 </Link>
                 <Link href="/challenges">
-                    <Button className="gap-2 bg-gradient-to-r from-violet-600 to-indigo-600">
+                    <Button className="gap-2 bg-primary">
                         <Target className="h-4 w-4" />
                         Start Coding Challenges
                     </Button>

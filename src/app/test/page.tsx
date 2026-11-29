@@ -107,11 +107,11 @@ export default function TestJoinPage() {
                 className="w-full max-w-md"
             >
                 <div className="glass-panel p-8 text-center rounded-2xl relative overflow-hidden">
-                    <div className="absolute top-0 right-0 p-32 bg-violet-500/10 blur-[100px] rounded-full pointer-events-none" />
+                    <div className="absolute top-0 right-0 p-32 bg-accent blur-[100px] rounded-full pointer-events-none" />
                     <div className="absolute bottom-0 left-0 p-32 bg-indigo-500/10 blur-[100px] rounded-full pointer-events-none" />
 
                     <div className="relative z-10">
-                        <div className="w-16 h-16 mx-auto bg-gradient-to-br from-violet-500 to-indigo-600 rounded-2xl flex items-center justify-center mb-6 shadow-xl">
+                        <div className="w-16 h-16 mx-auto bg-primary rounded-2xl flex items-center justify-center mb-6 shadow-xl">
                             <FileQuestion className="w-8 h-8 text-white" />
                         </div>
 
@@ -128,7 +128,7 @@ export default function TestJoinPage() {
                                     onChange={(e) => setCode(e.target.value.toUpperCase())}
                                     placeholder="Enter 6-letter code"
                                     maxLength={6}
-                                    className="w-full text-center text-3xl tracking-[0.5em] font-mono p-4 rounded-xl bg-background/50 border border-border focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all uppercase placeholder:normal-case placeholder:tracking-normal placeholder:text-lg"
+                                    className="w-full text-center text-3xl tracking-[0.5em] font-mono p-4 rounded-xl bg-background/50 border border-border focus:border-primary/40 focus:ring-1 focus:ring-ring transition-all uppercase placeholder:normal-case placeholder:tracking-normal placeholder:text-lg"
                                 />
                             </div>
 
@@ -138,7 +138,7 @@ export default function TestJoinPage() {
 
                             <Button 
                                 type="submit" 
-                                className="w-full h-12 text-lg bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500"
+                                className="w-full h-12 text-lg bg-primary hover:bg-primary/90"
                                 disabled={isLoading || code.length !== 6}
                             >
                                 {isLoading ? "Joining..." : "Join Test"}

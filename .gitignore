@@ -30,8 +30,9 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files (keep .env.example template, never commit real secrets)
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -40,8 +41,24 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-	eacher portel/
+# IDE & OS
+.vscode/
+.idea/
+Thumbs.db
+
+# temporary & log files
+*.log
+*.tmp
+*.tmp.txt
 lint-log.tmp.txt
+
+# QA reports, diagnostic notes & local setup docs (keep README.md and code)
+PHASE_*.md
+*_QA_REPORT.md
+*_ROOT_CAUSE.md
+SETUP.md
+supabase/grants_diagnostic.sql
+supabase/grants_fix.sql
 
 # local database backups (never commit)
 server/backups/

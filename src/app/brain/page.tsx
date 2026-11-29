@@ -149,10 +149,10 @@ function CategoryPill({
   return (
     <button
       onClick={onClick}
-      className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition-all border ${
+      className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors border ${
         active
-          ? "bg-[#6488F5]/15 border-[#6488F5]/40 text-[#6488F5]"
-          : "bg-[#20252D] border-[#20252D] text-[#A0A8B4] hover:border-[#6488F5]/30 hover:text-[#F1F3F5]"
+          ? "bg-primary text-primary-foreground border-primary"
+          : "bg-card border-border text-muted-foreground hover:border-primary/40 hover:text-foreground"
       }`}
     >
       <Icon className="h-3.5 w-3.5" />
@@ -171,18 +171,18 @@ function FileRow({
   return (
     <button
       onClick={onClick}
-      className="w-full text-left flex items-center gap-3 px-4 py-3 rounded-lg bg-[#20252D] hover:bg-[#20252D]/80 border border-[#20252D] hover:border-[#6488F5]/30 transition-all group"
+      className="w-full text-left flex items-center gap-3 px-4 py-3 rounded-lg bg-card hover:bg-muted/60 border border-border hover:border-primary/40 transition-colors group"
     >
-      <FileText className="h-4 w-4 text-[#6488F5] shrink-0" />
+      <FileText className="h-4 w-4 text-primary shrink-0" />
       <div className="flex-1 min-w-0">
-        <div className="text-sm font-medium text-[#F1F3F5] group-hover:text-white truncate">
+        <div className="text-sm font-medium text-foreground truncate">
           {file.file.replace(".md", "")}
         </div>
-        <div className="text-xs text-[#A0A8B4] mt-0.5">
+        <div className="text-xs text-muted-foreground mt-0.5">
           {file.category} · {(file.sizeChars / 1000).toFixed(1)}k chars
         </div>
       </div>
-      <ChevronRight className="h-4 w-4 text-[#A0A8B4] group-hover:text-[#6488F5] transition-colors shrink-0" />
+      <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0" />
     </button>
   );
 }
@@ -197,18 +197,18 @@ function SearchResultCard({
   return (
     <button
       onClick={onClick}
-      className="w-full text-left p-4 rounded-lg bg-[#20252D] hover:bg-[#20252D]/80 border border-[#20252D] hover:border-[#6488F5]/30 transition-all"
+      className="w-full text-left p-4 rounded-lg bg-card hover:bg-muted/60 border border-border hover:border-primary/40 transition-colors"
     >
       <div className="flex items-center gap-2 mb-2">
-        <FileText className="h-4 w-4 text-[#6488F5] shrink-0" />
-        <span className="text-sm font-medium text-[#F1F3F5]">
+        <FileText className="h-4 w-4 text-primary shrink-0" />
+        <span className="text-sm font-medium text-foreground truncate">
           {result.path}
         </span>
-        <span className="ml-auto text-xs text-[#A0A8B4] bg-[#181C22] px-2 py-0.5 rounded">
+        <span className="ml-auto text-xs text-muted-foreground bg-muted px-2 py-0.5 rounded shrink-0">
           {result.occurrences} match{result.occurrences !== 1 ? "es" : ""}
         </span>
       </div>
-      <p className="text-xs text-[#A0A8B4] leading-relaxed line-clamp-3 text-left">
+      <p className="text-xs text-muted-foreground leading-relaxed line-clamp-3 text-left">
         {result.excerpt}
       </p>
     </button>
@@ -217,77 +217,77 @@ function SearchResultCard({
 
 function MarkdownViewer({ content }: { content: string }) {
   return (
-    <div className="text-sm text-[#F1F3F5] leading-relaxed space-y-3">
+    <div className="text-sm text-foreground leading-relaxed space-y-3">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{
           h1: ({ children }) => (
-            <h1 className="text-xl font-bold text-[#F1F3F5] border-b border-[#20252D] pb-2 mt-2 mb-3">
+            <h1 className="text-xl font-bold text-foreground border-b border-border pb-2 mt-2 mb-3">
               {children}
             </h1>
           ),
           h2: ({ children }) => (
-            <h2 className="text-base font-semibold text-[#F1F3F5] mt-5 mb-2">
+            <h2 className="text-base font-semibold text-foreground mt-5 mb-2">
               {children}
             </h2>
           ),
           h3: ({ children }) => (
-            <h3 className="text-sm font-semibold text-[#6488F5] mt-4 mb-1.5">
+            <h3 className="text-sm font-semibold text-primary mt-4 mb-1.5">
               {children}
             </h3>
           ),
           p: ({ children }) => (
-            <p className="text-sm text-[#A0A8B4] leading-relaxed my-2">{children}</p>
+            <p className="text-sm text-muted-foreground leading-relaxed my-2">{children}</p>
           ),
           ul: ({ children }) => (
-            <ul className="list-disc list-inside space-y-1 text-sm text-[#A0A8B4] my-2 pl-2">
+            <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground my-2 pl-2">
               {children}
             </ul>
           ),
           ol: ({ children }) => (
-            <ol className="list-decimal list-inside space-y-1 text-sm text-[#A0A8B4] my-2 pl-2">
+            <ol className="list-decimal list-inside space-y-1 text-sm text-muted-foreground my-2 pl-2">
               {children}
             </ol>
           ),
-          li: ({ children }) => <li className="text-[#A0A8B4]">{children}</li>,
+          li: ({ children }) => <li className="text-muted-foreground">{children}</li>,
           strong: ({ children }) => (
-            <strong className="font-semibold text-[#F1F3F5]">{children}</strong>
+            <strong className="font-semibold text-foreground">{children}</strong>
           ),
           code: ({ className, children }) => {
             const isBlock = Boolean(className);
             if (isBlock) {
               return (
-                <code className="block bg-[#101216] border border-[#20252D] rounded-lg p-3 font-mono text-xs text-[#F1F3F5] overflow-x-auto my-2">
+                <code className="block bg-muted border border-border rounded-lg p-3 font-mono text-xs text-foreground overflow-x-auto my-2">
                   {children}
                 </code>
               );
             }
             return (
-              <code className="bg-[#20252D] text-[#6488F5] px-1.5 py-0.5 rounded font-mono text-xs">
+              <code className="bg-muted text-primary px-1.5 py-0.5 rounded font-mono text-xs">
                 {children}
               </code>
             );
           },
           pre: ({ children }) => <pre className="my-2 overflow-x-auto">{children}</pre>,
           blockquote: ({ children }) => (
-            <blockquote className="border-l-2 border-[#6488F5] pl-3 italic text-[#A0A8B4] my-2">
+            <blockquote className="border-l-2 border-primary pl-3 italic text-muted-foreground my-2">
               {children}
             </blockquote>
           ),
           table: ({ children }) => (
             <div className="overflow-x-auto my-3">
-              <table className="w-full text-xs border-collapse border border-[#20252D]">
+              <table className="w-full text-xs border-collapse border border-border">
                 {children}
               </table>
             </div>
           ),
           th: ({ children }) => (
-            <th className="bg-[#20252D] text-[#F1F3F5] font-medium text-left px-3 py-2 border border-[#20252D]">
+            <th className="bg-muted text-foreground font-medium text-left px-3 py-2 border border-border">
               {children}
             </th>
           ),
           td: ({ children }) => (
-            <td className="text-[#A0A8B4] px-3 py-2 border border-[#20252D]">
+            <td className="text-muted-foreground px-3 py-2 border border-border">
               {children}
             </td>
           ),
@@ -296,7 +296,7 @@ function MarkdownViewer({ content }: { content: string }) {
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#6488F5] hover:underline"
+              className="text-primary hover:underline"
             >
               {children}
             </a>
@@ -363,45 +363,45 @@ export default function BrainPage() {
   );
 
   return (
-    <div className="min-h-screen bg-[#101216] text-[#F1F3F5]">
-      {/* Header */}
-      <div className="border-b border-[#20252D] bg-[#101216]/95 backdrop-blur-sm sticky top-0 z-10">
-        <div className="container max-w-6xl mx-auto px-4 py-4 flex items-center gap-4">
+    <div className="min-h-screen bg-background text-foreground">
+      {/* Subheader & Search */}
+      <div className="border-b border-border bg-card/60">
+        <div className="container max-w-6xl mx-auto px-4 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center gap-4">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#6488F5]/15 border border-[#6488F5]/30 flex items-center justify-center">
-              <Brain className="h-4 w-4 text-[#6488F5]" />
+            <div className="w-8 h-8 rounded-lg bg-accent border border-border flex items-center justify-center">
+              <Brain className="h-4 w-4 text-primary" />
             </div>
             <div>
-              <h1 className="text-sm font-semibold text-[#F1F3F5]">Personal AI Brain</h1>
-              <p className="text-xs text-[#A0A8B4]">Knowledge Base</p>
+              <h2 className="text-sm font-semibold text-foreground">Personal AI Brain</h2>
+              <p className="text-xs text-muted-foreground">Knowledge Base &amp; Context Store</p>
             </div>
           </div>
 
           {/* Search bar */}
-          <div className="relative flex-1 max-w-md ml-auto">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#A0A8B4]" />
+          <div className="relative flex-1 sm:max-w-md sm:ml-auto">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             {searchLoading && (
-              <Loader2 className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#6488F5] animate-spin" />
+              <Loader2 className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-primary animate-spin" />
             )}
             <Input
               value={searchQuery}
               onChange={(e) => handleSearch(e.target.value)}
               placeholder="Search knowledge base…"
-              className="pl-9 bg-[#20252D] border-[#20252D] text-[#F1F3F5] placeholder:text-[#A0A8B4] focus-visible:ring-[#6488F5]/40 focus-visible:border-[#6488F5]/40 h-9 text-sm"
+              className="pl-9 h-9 text-sm"
             />
           </div>
         </div>
       </div>
 
-      <div className="container max-w-6xl mx-auto px-4 py-6">
+      <div className="container max-w-6xl mx-auto px-4 lg:px-8 py-6">
         {/* Category filter pills */}
         <div className="flex flex-wrap gap-2 mb-6">
           <button
             onClick={() => handleCategoryClick(undefined)}
-            className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition-all border ${
+            className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors border ${
               !activeCategory
-                ? "bg-[#6488F5]/15 border-[#6488F5]/40 text-[#6488F5]"
-                : "bg-[#20252D] border-[#20252D] text-[#A0A8B4] hover:border-[#6488F5]/30 hover:text-[#F1F3F5]"
+                ? "bg-primary text-primary-foreground border-primary"
+                : "bg-card border-border text-muted-foreground hover:border-primary/40 hover:text-foreground"
             }`}
           >
             All
@@ -417,7 +417,7 @@ export default function BrainPage() {
         </div>
 
         {error && (
-          <div className="mb-4 p-3 rounded-lg bg-[#E36C6C]/10 border border-[#E36C6C]/30 text-[#E36C6C] text-sm">
+          <div className="mb-4 p-3 rounded-lg bg-destructive/10 border border-destructive/30 text-destructive text-sm">
             {error}
           </div>
         )}
@@ -427,9 +427,9 @@ export default function BrainPage() {
           {/* Left panel: file list / search results */}
           <div className="lg:col-span-2 space-y-2">
             {!hasLoaded && !isSearchMode && (
-              <div className="flex flex-col items-center justify-center py-16 text-center">
-                <Brain className="h-12 w-12 text-[#6488F5]/30 mb-4" />
-                <p className="text-[#A0A8B4] text-sm">
+              <Card className="flex flex-col items-center justify-center py-14 px-4 text-center border-border bg-card shadow-xs">
+                <Brain className="h-10 w-10 text-primary/40 mb-3" />
+                <p className="text-muted-foreground text-sm">
                   Select a category or search to explore your knowledge base
                 </p>
                 <div className="flex gap-2 mt-4 flex-wrap justify-center">
@@ -439,29 +439,29 @@ export default function BrainPage() {
                       variant="outline"
                       size="sm"
                       onClick={() => handleCategoryClick(cat.id)}
-                      className="text-xs border-[#20252D] bg-[#20252D] text-[#A0A8B4] hover:text-[#F1F3F5] hover:border-[#6488F5]/30"
+                      className="text-xs"
                     >
                       {cat.label}
                     </Button>
                   ))}
                 </div>
-              </div>
+              </Card>
             )}
 
             {loading && (
               <div className="flex items-center justify-center py-12">
-                <Loader2 className="h-6 w-6 animate-spin text-[#6488F5]" />
+                <Loader2 className="h-6 w-6 animate-spin text-primary" />
               </div>
             )}
 
             {/* Search results */}
             {isSearchMode && !searchLoading && (
               <>
-                <p className="text-xs text-[#A0A8B4] mb-2">
-                  {searchResults.length} result{searchResults.length !== 1 ? "s" : ""} for "{searchQuery}"
+                <p className="text-xs text-muted-foreground mb-2">
+                  {searchResults.length} result{searchResults.length !== 1 ? "s" : ""} for &quot;{searchQuery}&quot;
                 </p>
                 {searchResults.length === 0 && (
-                  <p className="text-sm text-[#A0A8B4] text-center py-8">No results found</p>
+                  <p className="text-sm text-muted-foreground text-center py-8">No results found</p>
                 )}
                 {searchResults.map((result) => (
                   <SearchResultCard
@@ -477,7 +477,7 @@ export default function BrainPage() {
             {!isSearchMode && hasLoaded && !loading && (
               <>
                 {files.length === 0 && (
-                  <p className="text-sm text-[#A0A8B4] text-center py-8">No files found</p>
+                  <p className="text-sm text-muted-foreground text-center py-8">No files found</p>
                 )}
                 {files.map((file) => (
                   <FileRow
@@ -493,49 +493,49 @@ export default function BrainPage() {
           {/* Right panel: file content */}
           <div className="lg:col-span-3">
             {!selectedFile && (
-              <Card className="h-full min-h-[400px] flex items-center justify-center bg-[#181C22] border-[#20252D]">
+              <Card className="h-full min-h-[400px] flex items-center justify-center bg-card border-border shadow-xs">
                 <div className="text-center">
-                  <FileText className="h-10 w-10 text-[#A0A8B4]/30 mx-auto mb-3" />
-                  <p className="text-sm text-[#A0A8B4]">Select a file to read it</p>
+                  <FileText className="h-10 w-10 text-muted-foreground/30 mx-auto mb-3" />
+                  <p className="text-sm text-muted-foreground">Select a file to read it</p>
                 </div>
               </Card>
             )}
 
             {selectedFile && (
-              <Card className="bg-[#181C22] border-[#20252D] overflow-hidden">
+              <Card className="bg-card border-border overflow-hidden shadow-xs">
                 {/* File header */}
-                <div className="flex items-center gap-3 px-4 py-3 border-b border-[#20252D]">
-                  <FileText className="h-4 w-4 text-[#6488F5] shrink-0" />
-                  <span className="text-sm font-mono text-[#A0A8B4] flex-1 truncate">
+                <div className="flex items-center gap-3 px-4 py-3 border-b border-border">
+                  <FileText className="h-4 w-4 text-primary shrink-0" />
+                  <span className="text-sm font-mono text-muted-foreground flex-1 truncate">
                     {selectedFile.path}
                   </span>
-                  <span className="text-xs text-[#A0A8B4]">
+                  <span className="text-xs text-muted-foreground">
                     {(selectedFile.sizeChars / 1000).toFixed(1)}k chars
                   </span>
                   <button
                     onClick={() => handleCopy(selectedFile.content)}
                     title="Copy Markdown"
-                    className="text-xs text-[#A0A8B4] hover:text-[#F1F3F5] transition-colors flex items-center gap-1"
+                    className="text-xs text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
                   >
-                    {copied ? <Check className="h-3.5 w-3.5 text-[#43B581]" /> : <Copy className="h-3.5 w-3.5" />}
+                    {copied ? <Check className="h-3.5 w-3.5 text-[#16A34A]" /> : <Copy className="h-3.5 w-3.5" />}
                   </button>
                   <button
                     onClick={() => openFile(selectedFile.path)}
                     title="Refresh file"
-                    className="text-xs text-[#A0A8B4] hover:text-[#F1F3F5] transition-colors"
+                    className="text-xs text-muted-foreground hover:text-foreground transition-colors"
                   >
                     <RefreshCw className="h-3.5 w-3.5" />
                   </button>
                   <button
                     onClick={clearFile}
-                    className="text-xs text-[#A0A8B4] hover:text-[#F1F3F5] transition-colors ml-1"
+                    className="text-xs text-muted-foreground hover:text-foreground transition-colors ml-1"
                   >
                     ✕
                   </button>
                 </div>
 
                 {/* File content */}
-                <div className="p-4 max-h-[70vh] overflow-auto">
+                <div className="p-5 max-h-[70vh] overflow-auto">
                   <MarkdownViewer content={selectedFile.content} />
                 </div>
               </Card>

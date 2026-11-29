@@ -236,7 +236,7 @@ export default function TrendsPage() {
                                         )}>
                                             <Icon className="h-5 w-5 text-white" />
                                         </div>
-                                        <h3 className="font-medium mb-1 group-hover:text-violet-600 transition-colors">
+                                        <h3 className="font-medium mb-1 group-hover:text-primary transition-colors">
                                             {career.name}
                                         </h3>
                                         <div className="flex items-center gap-2 mb-2">
@@ -269,11 +269,11 @@ export default function TrendsPage() {
                     transition={{ delay: 0.2 }}
                     className="mb-6"
                 >
-                    <Card className="p-4 border-violet-500/30 bg-violet-500/5">
+                    <Card className="p-4 border-primary/40 bg-accent">
                         <div className="flex items-center justify-between">
                             <div className="flex items-center gap-3">
-                                <div className="h-10 w-10 rounded-full bg-violet-500/10 flex items-center justify-center">
-                                    <Star className="h-5 w-5 text-violet-500" />
+                                <div className="h-10 w-10 rounded-full bg-accent flex items-center justify-center">
+                                    <Star className="h-5 w-5 text-primary" />
                                 </div>
                                 <div>
                                     <p className="text-sm text-muted-foreground">Your Career Path</p>
@@ -396,7 +396,7 @@ export default function TrendsPage() {
 
                         <Card className="p-6">
                             <div className="flex items-center gap-3 mb-2">
-                                <Search className="h-5 w-5 text-violet-500" />
+                                <Search className="h-5 w-5 text-primary" />
                                 <p className="font-medium">Data Freshness</p>
                             </div>
                             <p className="text-sm text-muted-foreground">

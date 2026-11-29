@@ -547,14 +547,14 @@ export default function TeacherDashboard() {
     }, [selectedSession]);
 
     if (loading) {
-        return <div className="flex h-screen items-center justify-center"><Loader2 className="w-8 h-8 animate-spin text-violet-500" /></div>;
+        return <div className="flex h-screen items-center justify-center"><Loader2 className="w-8 h-8 animate-spin text-primary" /></div>;
     }
 
     return (
         <div className="min-h-screen bg-background text-foreground flex flex-col">
             <header className="border-b border-border bg-card/50 backdrop-blur-xl sticky top-0 z-10 p-4 px-6 flex justify-between items-center">
                 <div className="flex items-center gap-2">
-                    <div className="bg-violet-500/20 p-2 rounded-lg text-violet-500">
+                    <div className="bg-primary/15 p-2 rounded-lg text-primary">
                         <Users className="w-5 h-5" />
                     </div>
                     <h1 className="font-bold text-xl tracking-tight">Teacher Portal</h1>
@@ -590,7 +590,7 @@ export default function TeacherDashboard() {
                             </Card>
                             <Card className="p-6 bg-card/50 border-border/50 flex flex-col justify-center">
                                 <div className="flex items-center gap-4">
-                                    <div className="p-3 bg-violet-500/10 text-violet-500 rounded-lg"><Target className="w-6 h-6" /></div>
+                                    <div className="p-3 bg-accent text-primary rounded-lg"><Target className="w-6 h-6" /></div>
                                     <div>
                                         <p className="text-sm text-muted-foreground font-medium">Average Score</p>
                                         <h3 className="text-3xl font-bold">{globalStats.avgScore} <span className="text-sm text-muted-foreground font-normal">pts</span></h3>
@@ -657,7 +657,7 @@ export default function TeacherDashboard() {
                                             }
                                         }}>
                                                     <td className="px-6 py-4 font-medium flex items-center gap-3">
-                                                        <div className="w-8 h-8 rounded-full bg-violet-500/20 text-violet-500 flex items-center justify-center font-bold text-xs uppercase">
+                                                        <div className="w-8 h-8 rounded-full bg-primary/15 text-primary flex items-center justify-center font-bold text-xs uppercase">
                                                             {(student.full_name || 'U').substring(0,2)}
                                                         </div>
                                                         {student.full_name || 'Unknown'}
@@ -686,7 +686,7 @@ export default function TeacherDashboard() {
                             
                             <Dialog open={createModalOpen} onOpenChange={setCreateModalOpen}>
                                 <DialogTrigger asChild>
-                                    <Button className="bg-violet-600 hover:bg-violet-700 shadow-md">
+                                    <Button className="bg-primary hover:bg-primary/90 shadow-md">
                                         <Plus className="w-4 h-4 mr-2" /> Create New Exam
                                     </Button>
                                 </DialogTrigger>
@@ -727,7 +727,7 @@ export default function TeacherDashboard() {
                                                         </SelectContent>
                                                     </Select>
                                                 </div>
-                                                <div className="bg-violet-500/10 border border-violet-500/20 text-violet-500 p-4 rounded-xl text-sm flex flex-col gap-2">
+                                                <div className="bg-accent border border-primary/40 text-primary p-4 rounded-xl text-sm flex flex-col gap-2">
                                                     <div className="flex items-center gap-2 font-semibold">
                                                         <Sparkles className="w-4 h-4 shrink-0" />
                                                         Skill Categorization Assessment
@@ -736,9 +736,9 @@ export default function TeacherDashboard() {
                                                         This AI-generated exam is specifically designed to evaluate students and categorize them into:
                                                     </p>
                                                     <ul className="list-disc pl-5 space-y-1 mt-1 text-muted-foreground">
-                                                        <li><strong className="text-violet-400">No Code:</strong> Basic understanding, unable to write syntax.</li>
-                                                        <li><strong className="text-violet-400">Low Code:</strong> Can write basic code but struggles with complex logic.</li>
-                                                        <li><strong className="text-violet-400">High Code:</strong> Advanced problem solver, writes optimal code.</li>
+                                                        <li><strong className="text-primary">No Code:</strong> Basic understanding, unable to write syntax.</li>
+                                                        <li><strong className="text-primary">Low Code:</strong> Can write basic code but struggles with complex logic.</li>
+                                                        <li><strong className="text-primary">High Code:</strong> Advanced problem solver, writes optimal code.</li>
                                                     </ul>
                                                     <p className="mt-2 text-xs italic">
                                                         Includes 10 MCQs, 2 Fill-in-the-blanks, and 2 Coding Sandbox challenges.
@@ -746,7 +746,7 @@ export default function TeacherDashboard() {
                                                 </div>
                                                 <div className="mt-4 flex justify-end">
                                                     <Button variant="outline" className="mr-2" onClick={() => setCreateModalOpen(false)}>Cancel</Button>
-                                                    <Button onClick={handleCreateTest} disabled={isCreatingTest} className="bg-violet-600 hover:bg-violet-700">
+                                                    <Button onClick={handleCreateTest} disabled={isCreatingTest} className="bg-primary hover:bg-primary/90">
                                                         {isCreatingTest && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
                                                         Generate Categorization Exam
                                                     </Button>
@@ -771,7 +771,7 @@ export default function TeacherDashboard() {
                                                 </p>
                                             )}
                                             <Button
-                                                className="w-full bg-violet-600 hover:bg-violet-700"
+                                                className="w-full bg-primary hover:bg-primary/90"
                                                 disabled={!customFormData.title || customFormData.questions.length === 0 || isCreatingTest}
                                                 onClick={() => handleSaveCustomTest(customFormData.title, customFormData.questions)}
                                             >
@@ -796,13 +796,13 @@ export default function TeacherDashboard() {
                         ) : (
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                                 {tests.map(test => (
-                                    <Card key={test.id} className="p-6 border-border/50 bg-card/50 backdrop-blur-sm hover:border-violet-500/30 transition-all flex flex-col">
+                                    <Card key={test.id} className="p-6 border-border/50 bg-card/50 backdrop-blur-sm hover:border-primary/40 transition-all flex flex-col">
                                         <div className="flex justify-between items-start mb-4">
                                             <h3 className="font-semibold text-lg line-clamp-1">
                                                 {test.configuration?.title || (test.generation_type === 'ai_generated' ? 'AI Assessment' : 'Custom Assessment')}
                                             </h3>
                                             <span className={`text-xs px-2 py-1 rounded-full font-medium ${
-                                                test.status === 'created' ? 'bg-violet-500/10 text-violet-500' :
+                                                test.status === 'created' ? 'bg-accent text-primary' :
                                                 test.status === 'started' ? 'bg-emerald-500/10 text-emerald-500' :
                                                 'bg-gray-500/10 text-gray-500'
                                             }`}>
@@ -853,7 +853,7 @@ export default function TeacherDashboard() {
                             <div className="flex items-center justify-between bg-muted/50 p-4 rounded-xl border border-border/50">
                                 <div>
                                     <p className="text-sm text-muted-foreground">Join Code</p>
-                                    <p className="text-3xl font-mono font-bold tracking-widest text-violet-500">{activeTest.code}</p>
+                                    <p className="text-3xl font-mono font-bold tracking-widest text-primary">{activeTest.code}</p>
                                 </div>
                                 <div className="text-right">
                                     <p className="text-sm text-muted-foreground mb-2">Status: <span className="font-semibold text-foreground uppercase">{activeTest.status}</span></p>
@@ -892,7 +892,7 @@ export default function TeacherDashboard() {
                                                             <span className={`text-xs px-2 py-1 rounded-full font-medium flex items-center gap-1 ${
                                                                 session.status === 'completed' && session.completed_at ? 'bg-emerald-500/10 text-emerald-500' :
                                                                 (session.status === 'completed' && !session.completed_at) ? 'bg-red-500/20 text-red-500 font-bold border border-red-500/30' :
-                                                                session.status === 'in_progress' ? 'bg-violet-500/10 text-violet-500' :
+                                                                session.status === 'in_progress' ? 'bg-accent text-primary' :
                                                                 'bg-gray-500/10 text-gray-500'
                                                             }`}>
                                                                 {(session.status === 'completed' && !session.completed_at) && <ShieldAlert className="w-3 h-3" />}
@@ -905,7 +905,7 @@ export default function TeacherDashboard() {
                                                             )}
                                                             {session.status === 'completed' && (
                                                                 <Button variant="ghost" size="sm" className="h-7 w-7 p-0" onClick={() => setSelectedSession(session)}>
-                                                                    <Eye className="w-4 h-4 text-violet-500" />
+                                                                    <Eye className="w-4 h-4 text-primary" />
                                                                 </Button>
                                                             )}
                                                         </td>
@@ -932,7 +932,7 @@ export default function TeacherDashboard() {
                             
                             {/* Profile Header */}
                             <div className="flex items-center gap-4 bg-muted/30 p-4 rounded-xl border border-border/50">
-                                <div className="w-16 h-16 rounded-full bg-violet-500/20 text-violet-500 flex items-center justify-center text-xl font-bold uppercase">
+                                <div className="w-16 h-16 rounded-full bg-primary/15 text-primary flex items-center justify-center text-xl font-bold uppercase">
                                     {(selectedStudent.full_name || 'U').substring(0,2)}
                                 </div>
                                 <div>
@@ -995,7 +995,7 @@ export default function TeacherDashboard() {
                                                             <tr key={result.id} className="bg-card/50">
                                                                 <td className="px-4 py-3 font-medium">{result.tests?.configuration?.title || (result.tests?.generation_type === 'ai_generated' ? 'AI Assessment' : 'Custom Assessment')}</td>
                                                                 <td className="px-4 py-3 text-muted-foreground">{new Date(result.created_at).toLocaleDateString()}</td>
-                                                                <td className="px-4 py-3 text-right font-bold text-violet-500">{result.total_score} pts</td>
+                                                                <td className="px-4 py-3 text-right font-bold text-primary">{result.total_score} pts</td>
                                                             </tr>
                                                         ))}
                                                     </tbody>
@@ -1023,9 +1023,9 @@ export default function TeacherDashboard() {
                         {sessionDetails ? (
                             <>
                                 {sessionDetails.result && (
-                                    <div className="bg-violet-500/10 border border-violet-500/20 p-6 rounded-xl flex items-center justify-between">
+                                    <div className="bg-accent border border-primary/40 p-6 rounded-xl flex items-center justify-between">
                                         <div>
-                                            <h3 className="text-xl font-bold text-violet-400 mb-1">Final Score: {sessionDetails.result.total_score}%</h3>
+                                            <h3 className="text-xl font-bold text-primary mb-1">Final Score: {sessionDetails.result.total_score}%</h3>
                                             <p className="text-sm text-muted-foreground flex items-center gap-2">
                                                 Skill Category: 
                                                 <span className="font-semibold text-foreground px-2 py-0.5 bg-background rounded-md border border-border">
@@ -1071,7 +1071,7 @@ export default function TeacherDashboard() {
                                                 <div className="bg-background p-3 rounded-lg border border-border text-sm font-mono overflow-x-auto">
                                                     <span className="text-muted-foreground text-xs block mb-1">Student&apos;s Answer:</span>
                                                     {isCode ? (
-                                                        <pre className="text-violet-300">{sub.code_submission?.code || sub.student_answer || "No code submitted"}</pre>
+                                                        <pre className="text-primary">{sub.code_submission?.code || sub.student_answer || "No code submitted"}</pre>
                                                     ) : (
                                                         <span className="text-foreground">{sub.student_answer || "No answer provided"}</span>
                                                     )}
@@ -1081,7 +1081,7 @@ export default function TeacherDashboard() {
                                                     <div className="flex flex-col gap-1">
                                                         <p className="text-xs text-muted-foreground">Passed {sub.ai_evaluation?.original_passed !== undefined ? sub.ai_evaluation.original_passed : sub.score} out of {q.test_cases.length} strict test cases.</p>
                                                         {sub.ai_evaluation?.partial_percentage !== undefined && (
-                                                            <p className="text-xs text-violet-500 font-medium">✨ AI Partial Score: {sub.ai_evaluation.partial_percentage}% for logical correctness</p>
+                                                            <p className="text-xs text-primary font-medium">✨ AI Partial Score: {sub.ai_evaluation.partial_percentage}% for logical correctness</p>
                                                         )}
                                                     </div>
                                                 )}
@@ -1091,7 +1091,7 @@ export default function TeacherDashboard() {
                                 </div>
                             </>
                         ) : (
-                            <div className="flex justify-center items-center py-20"><Loader2 className="w-8 h-8 animate-spin text-violet-500" /></div>
+                            <div className="flex justify-center items-center py-20"><Loader2 className="w-8 h-8 animate-spin text-primary" /></div>
                         )}
                     </div>
                 </DialogContent>

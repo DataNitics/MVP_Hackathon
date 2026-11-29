@@ -271,7 +271,7 @@ ${analysisResult.recommendations.map((r, i) => `${i + 1}. ${r}`).join('\n')}
                 className="text-center mb-8"
             >
                 <div className="inline-flex items-center gap-3 mb-4">
-                    <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg">
+                    <div className="h-12 w-12 rounded-xl bg-primary flex items-center justify-center shadow-lg">
                         <FileText className="h-6 w-6 text-white" />
                     </div>
                     <div className="text-left">
@@ -292,15 +292,15 @@ ${analysisResult.recommendations.map((r, i) => `${i + 1}. ${r}`).join('\n')}
                         className={cn(
                             "p-8 border-2 border-dashed cursor-pointer transition-colors",
                             isDragActive
-                                ? "border-violet-500 bg-violet-500/5"
-                                : "hover:border-violet-500/50"
+                                ? "border-primary/40 bg-accent"
+                                : "hover:border-primary/40"
                         )}
                     >
                         <input {...getInputProps()} />
                         <div className="text-center">
                             <Upload className="h-10 w-10 mx-auto mb-4 text-muted-foreground" />
                             {uploadedFileName ? (
-                                <p className="text-sm font-medium text-violet-600">
+                                <p className="text-sm font-medium text-primary">
                                     Uploaded: {uploadedFileName}
                                 </p>
                             ) : (
@@ -352,7 +352,7 @@ ${analysisResult.recommendations.map((r, i) => `${i + 1}. ${r}`).join('\n')}
                     <Button
                         onClick={analyzeResume}
                         disabled={(!resumeText.trim() && !file) || isAnalyzing}
-                        className="w-full bg-gradient-to-r from-indigo-500 to-violet-600"
+                        className="w-full bg-primary"
                     >
                         {isAnalyzing ? (
                             <>
@@ -498,13 +498,13 @@ ${analysisResult.recommendations.map((r, i) => `${i + 1}. ${r}`).join('\n')}
                             {/* Recommendations */}
                             <Card className="p-4">
                                 <div className="flex items-center gap-2 mb-3">
-                                    <Sparkles className="h-4 w-4 text-violet-500" />
+                                    <Sparkles className="h-4 w-4 text-primary" />
                                     <p className="font-medium text-sm">Top Recommendations</p>
                                 </div>
                                 <ol className="space-y-2">
                                     {analysisResult.recommendations.slice(0, 5).map((rec, i) => (
                                         <li key={i} className="text-sm flex gap-3">
-                                            <span className="h-5 w-5 rounded-full bg-violet-500/20 flex items-center justify-center shrink-0 text-xs font-medium text-violet-600">
+                                            <span className="h-5 w-5 rounded-full bg-primary/15 flex items-center justify-center shrink-0 text-xs font-medium text-primary">
                                                 {i + 1}
                                             </span>
                                             {rec}

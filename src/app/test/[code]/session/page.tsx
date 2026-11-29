@@ -362,7 +362,7 @@ export default function TestSessionPage() {
     if (questions.length === 0) {
         return (
             <div className="flex h-screen items-center justify-center">
-                <Loader2 className="w-8 h-8 animate-spin text-violet-500" />
+                <Loader2 className="w-8 h-8 animate-spin text-primary" />
             </div>
         );
     }
@@ -373,7 +373,7 @@ export default function TestSessionPage() {
         return (
             <div className="flex flex-col h-screen bg-background items-center justify-center p-6">
                 <Card className="max-w-md w-full p-8 flex flex-col items-center text-center space-y-6">
-                    <div className="w-16 h-16 bg-violet-500/10 rounded-full flex items-center justify-center text-violet-500">
+                    <div className="w-16 h-16 bg-accent rounded-full flex items-center justify-center text-primary">
                         <ShieldAlert className="w-8 h-8" />
                     </div>
                     <div>
@@ -445,7 +445,7 @@ export default function TestSessionPage() {
             <header className="flex items-center justify-between px-6 py-4 border-b border-border/40 bg-background/95">
                 <div className="flex items-center gap-4">
                     <h1 className="text-xl font-bold">Exam Session</h1>
-                    <span className="px-3 py-1 bg-violet-500/10 text-violet-500 rounded-full text-sm font-medium">
+                    <span className="px-3 py-1 bg-accent text-primary rounded-full text-sm font-medium">
                         {currentQuestionIndex + 1} of {questions.length}
                     </span>
                 </div>
@@ -478,10 +478,10 @@ export default function TestSessionPage() {
                                 {currentQuestion.type === 'mcq' ? 'Multiple Choice' : 
                                  currentQuestion.type === 'fill_in_blank' ? 'Fill in the Blank' : 'Coding Challenge'}
                             </span>
-                            <label className="flex items-center gap-2 cursor-pointer text-sm font-medium text-muted-foreground hover:text-purple-500 transition-colors">
+                            <label className="flex items-center gap-2 cursor-pointer text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
                                 <input 
                                     type="checkbox" 
-                                    className="accent-purple-500 w-4 h-4"
+                                    className="accent-primary w-4 h-4"
                                     checked={!!markedForReview[currentQuestion.id]}
                                     onChange={(e) => setMarkedForReview(prev => ({ ...prev, [currentQuestion.id]: e.target.checked }))}
                                 />
@@ -503,8 +503,8 @@ export default function TestSessionPage() {
                                             onClick={() => handleAnswerChange(currentQuestion.id, option)}
                                             className={`w-full text-left px-6 py-4 rounded-xl border transition-all ${
                                                 answers[currentQuestion.id] === option 
-                                                ? 'border-violet-500 bg-violet-500/10 shadow-[0_0_15px_rgba(139,92,246,0.1)]' 
-                                                : 'border-border hover:border-violet-500/50 hover:bg-accent/50'
+                                                ? 'border-primary/40 bg-accent shadow-[0_0_15px_rgba(139,92,246,0.1)]' 
+                                                : 'border-border hover:border-primary/40 hover:bg-accent/50'
                                             }`}
                                         >
                                             {option}
@@ -521,11 +521,11 @@ export default function TestSessionPage() {
                                     {currentQuestion.content.code_snippet}
                                 </div>
                                 <div className="pt-4">
-                                    <label className="text-sm font-medium mb-3 block text-violet-400 flex items-center">
+                                    <label className="text-sm font-medium mb-3 block text-primary flex items-center">
                                         <Code2 className="w-4 h-4 mr-2" />
                                         Write your missing code here
                                     </label>
-                                    <div className="border rounded-xl overflow-hidden ring-1 ring-border focus-within:ring-violet-500 transition-all">
+                                    <div className="border rounded-xl overflow-hidden ring-1 ring-border focus-within:ring-ring transition-all">
                                         <Editor
                                             path={`fib-${currentQuestion.id}`}
                                             height="150px"
@@ -555,7 +555,7 @@ export default function TestSessionPage() {
                                 </div>
                                 
                                 <div className="flex items-center justify-between mt-4">
-                                    <label className="text-sm font-medium flex items-center text-violet-400">
+                                    <label className="text-sm font-medium flex items-center text-primary">
                                         <Code2 className="w-4 h-4 mr-2" />
                                         Code Editor
                                     </label>
@@ -572,7 +572,7 @@ export default function TestSessionPage() {
                                         <select 
                                             value={selectedLanguages[currentQuestion.id] || 'python'}
                                             onChange={(e) => handleLanguageChange(currentQuestion.id, e.target.value)}
-                                            className="bg-background border border-border rounded-lg px-3 py-1.5 text-sm outline-none focus:ring-1 focus:ring-violet-500"
+                                            className="bg-background border border-border rounded-lg px-3 py-1.5 text-sm outline-none focus:ring-1 focus:ring-ring"
                                         >
                                             <option value="python">Python</option>
                                             <option value="javascript">JavaScript</option>
@@ -688,7 +688,7 @@ export default function TestSessionPage() {
                             let bgClass = "bg-background border-border text-foreground"; // Not visited
                             
                             if (isMarked) {
-                                bgClass = "bg-purple-500 text-white border-purple-500";
+                                bgClass = "bg-primary text-white border-primary/40";
                             } else if (isAnswered) {
                                 bgClass = "bg-emerald-500 text-white border-emerald-500";
                             } else if (isVisited) {
@@ -699,7 +699,7 @@ export default function TestSessionPage() {
                                 <button 
                                     key={q.id}
                                     onClick={() => setCurrentQuestionIndex(idx)}
-                                    className={`h-12 w-12 rounded-lg flex items-center justify-center font-bold text-sm border-2 transition-all ${bgClass} ${isCurrent ? 'ring-2 ring-violet-500 ring-offset-2 ring-offset-background scale-110' : 'hover:opacity-80 hover:scale-105'}`}
+                                    className={`h-12 w-12 rounded-lg flex items-center justify-center font-bold text-sm border-2 transition-all ${bgClass} ${isCurrent ? 'ring-2 ring-ring ring-offset-2 ring-offset-background scale-110' : 'hover:opacity-80 hover:scale-105'}`}
                                 >
                                     {String(idx + 1).padStart(2, '0')}
                                 </button>
@@ -718,7 +718,7 @@ export default function TestSessionPage() {
                             <div className="w-5 h-5 bg-emerald-500 rounded-md" /> Answered
                         </div>
                         <div className="flex items-center gap-3">
-                            <div className="w-5 h-5 bg-purple-500 rounded-md" /> Marked for Review
+                            <div className="w-5 h-5 bg-primary rounded-md" /> Marked for Review
                         </div>
                     </div>
                 </div>

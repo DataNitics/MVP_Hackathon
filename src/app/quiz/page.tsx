@@ -42,10 +42,10 @@ interface AIQuestion {
 }
 
 const CATEGORY_INFO = {
-    career_knowledge: { name: "Career Knowledge", icon: Briefcase, color: "bg-violet-500" },
+    career_knowledge: { name: "Career Knowledge", icon: Briefcase, color: "bg-primary" },
     technical: { name: "Technical", icon: Brain, color: "bg-blue-500" },
     aptitude: { name: "Aptitude & Logic", icon: Target, color: "bg-emerald-500" },
-    personality: { name: "Personality", icon: Sparkles, color: "bg-pink-500" },
+    personality: { name: "Personality", icon: Sparkles, color: "bg-primary" },
     situation: { name: "Situational", icon: ClipboardList, color: "bg-amber-500" },
 };
 
@@ -357,14 +357,14 @@ export default function AIQuizPage() {
 
     if (loading || generating) {
         return (
-            <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-violet-50 via-background to-indigo-50 dark:from-violet-950/20 dark:via-background dark:to-indigo-950/20">
+            <div className="min-h-screen flex items-center justify-center bg-background">
                 <motion.div
                     initial={{ scale: 0.8, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     className="flex flex-col items-center gap-6 text-center"
                 >
                     <div className="relative">
-                        <div className="h-20 w-20 rounded-full bg-gradient-to-r from-violet-500 to-indigo-600 animate-pulse" />
+                        <div className="h-20 w-20 rounded-full bg-primary animate-pulse" />
                         <Brain className="h-10 w-10 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-white animate-bounce" />
                     </div>
                     <div>
@@ -373,7 +373,7 @@ export default function AIQuizPage() {
                             Creating personalized questions for {userCareer || "your career"}...
                         </p>
                     </div>
-                    <Loader2 className="h-6 w-6 animate-spin text-violet-500" />
+                    <Loader2 className="h-6 w-6 animate-spin text-primary" />
                 </motion.div>
             </div>
         );
@@ -389,7 +389,7 @@ export default function AIQuizPage() {
                     animate={{ opacity: 1, scale: 1 }}
                     className="space-y-6"
                 >
-                    <Card className="p-8 text-center bg-gradient-to-br from-violet-500 to-indigo-600 text-white">
+                    <Card className="p-8 text-center bg-primary text-white">
                         <Sparkles className="h-16 w-16 mx-auto mb-4" />
                         <h1 className="text-3xl font-bold mb-2">Assessment Complete!</h1>
                         <p className="text-white/80 mb-6">Here&apos;s how you performed</p>
@@ -428,7 +428,7 @@ export default function AIQuizPage() {
                     <div className="flex gap-4">
                         <Button
                             onClick={() => router.push("/skills")}
-                            className="flex-1 bg-gradient-to-r from-violet-600 to-indigo-600"
+                            className="flex-1 bg-primary"
                         >
                             View Skill Analysis
                         </Button>
@@ -478,10 +478,10 @@ export default function AIQuizPage() {
     if (!examStarted) {
         return (
             <div className="container max-w-2xl mx-auto py-12 px-4">
-                <Card className="p-8 border-2 border-violet-200">
+                <Card className="p-8 border-2 border-primary/40">
                     <div className="text-center mb-6">
-                        <div className="mx-auto w-16 h-16 bg-violet-100 rounded-full flex items-center justify-center mb-4">
-                            <Lock className="h-8 w-8 text-violet-600" />
+                        <div className="mx-auto w-16 h-16 bg-accent rounded-full flex items-center justify-center mb-4">
+                            <Lock className="h-8 w-8 text-primary" />
                         </div>
                         <h1 className="text-3xl font-bold mb-2">Proctored Assessment</h1>
                         <p className="text-muted-foreground">
@@ -507,7 +507,7 @@ export default function AIQuizPage() {
 
                     <Button 
                         size="lg" 
-                        className="w-full bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-lg py-6"
+                        className="w-full bg-primary hover:bg-primary/90 text-lg py-6"
                         onClick={() => {
                             startProctoring();
                             setExamStarted(true);
@@ -572,7 +572,7 @@ export default function AIQuizPage() {
             >
                 <div className="flex items-center justify-between mb-4">
                     <div className="inline-flex items-center gap-3">
-                        <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center shadow-lg">
+                        <div className="h-12 w-12 rounded-xl bg-primary flex items-center justify-center shadow-lg">
                             <Brain className="h-6 w-6 text-white" />
                         </div>
                         <div className="text-left">
@@ -687,8 +687,8 @@ export default function AIQuizPage() {
                                         className={cn(
                                             "flex items-center gap-3 p-4 rounded-lg border-2 cursor-pointer transition-all",
                                             answers[currentQuestion.id] === index
-                                                ? "border-violet-500 bg-violet-500/10"
-                                                : "border-border hover:border-violet-300 hover:bg-muted/50"
+                                                ? "border-primary/40 bg-accent"
+                                                : "border-border hover:border-primary/40 hover:bg-muted/50"
                                         )}
                                     >
                                         <RadioGroupItem value={index.toString()} id={`option-${index}`} />
@@ -716,7 +716,7 @@ export default function AIQuizPage() {
                     <Button
                         onClick={handleSubmit}
                         disabled={isSubmitting}
-                        className="bg-gradient-to-r from-violet-600 to-indigo-600"
+                        className="bg-primary"
                     >
                         {isSubmitting ? (
                             <>
@@ -747,7 +747,7 @@ export default function AIQuizPage() {
                         className={cn(
                             "w-3 h-3 rounded-full transition-all",
                             index === currentQuestionIndex
-                                ? "bg-violet-500 scale-125"
+                                ? "bg-primary scale-125"
                                 : answers[q.id] !== undefined
                                     ? "bg-green-500"
                                     : "bg-muted hover:bg-muted-foreground/30"

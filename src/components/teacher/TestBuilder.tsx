@@ -230,7 +230,7 @@ export function TestBuilder({ onSave, isSaving = false, onFormChange }: TestBuil
                                                     <Button 
                                                         variant="ghost" 
                                                         size="icon" 
-                                                        className={`h-8 w-8 shrink-0 ${tc.is_hidden ? 'text-violet-500' : 'text-muted-foreground'}`}
+                                                        className={`h-8 w-8 shrink-0 ${tc.is_hidden ? 'text-primary' : 'text-muted-foreground'}`}
                                                         onClick={() => {
                                                             const newTcs = [...q.test_cases];
                                                             newTcs[tcIdx].is_hidden = !tc.is_hidden;

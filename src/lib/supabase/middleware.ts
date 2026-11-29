@@ -38,10 +38,20 @@ export async function updateSession(request: NextRequest) {
         data: { user },
     } = await supabase.auth.getUser();
 
-    // Protect routes (excluding /api)
-    if (!request.nextUrl.pathname.startsWith("/api") &&
-        (request.nextUrl.pathname.startsWith("/chat") ||
-            request.nextUrl.pathname.startsWith("/dashboard"))) {
+    // Protect user-specific routes at the edge (excluding /api)
+    const protectedPrefixes = [
+        "/chat",
+        "/dashboard",
+        "/profile",
+        "/teacher",
+        "/onboarding",
+        "/exams",
+        "/privacy",
+    ];
+    if (
+        !request.nextUrl.pathname.startsWith("/api") &&
+        protectedPrefixes.some((prefix) => request.nextUrl.pathname.startsWith(prefix))
+    ) {
         if (!user) {
             return NextResponse.redirect(new URL("/login", request.url));
         }

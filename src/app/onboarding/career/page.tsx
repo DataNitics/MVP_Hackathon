@@ -46,21 +46,21 @@ const PREDEFINED_CAREERS = [
         id: "data-scientist",
         name: "Data Scientist",
         icon: Database,
-        color: "from-purple-500 to-pink-500",
+        color: "from-[#1E3A8A] to-[#0D9488]",
         description: "Analyze data and build ML models",
     },
     {
         id: "ai-ml-engineer",
         name: "AI/ML Engineer",
         icon: Brain,
-        color: "from-violet-500 to-purple-500",
+        color: "from-[#1E3A8A] to-[#0D9488]",
         description: "Create intelligent systems",
     },
     {
         id: "frontend-developer",
         name: "Frontend Developer",
         icon: Palette,
-        color: "from-pink-500 to-rose-500",
+        color: "from-[#1E3A8A] to-[#0D9488]",
         description: "Craft beautiful user interfaces",
     },
     {
@@ -116,7 +116,7 @@ const PREDEFINED_CAREERS = [
         id: "ux-designer",
         name: "UX/UI Designer",
         icon: Palette,
-        color: "from-fuchsia-500 to-pink-500",
+        color: "from-[#1E3A8A] to-[#0D9488]",
         description: "Design user experiences",
     },
     {
@@ -240,7 +240,7 @@ export default function CareerSelectionPage() {
     if (checkingAuth) {
         return (
             <div className="min-h-screen flex items-center justify-center">
-                <Loader2 className="h-8 w-8 animate-spin text-violet-500" />
+                <Loader2 className="h-8 w-8 animate-spin text-primary" />
             </div>
         );
     }
@@ -253,7 +253,7 @@ export default function CareerSelectionPage() {
                     animate={{ opacity: 1, y: 0 }}
                     className="text-center mb-8"
                 >
-                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-sm font-medium mb-4">
+                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent text-primary text-sm font-medium mb-4">
                         <GraduationCap className="h-4 w-4" />
                         Step 1 of 3
                     </div>
@@ -304,12 +304,12 @@ export default function CareerSelectionPage() {
                                     className={cn(
                                         "p-4 cursor-pointer transition-all duration-200 hover:scale-105 hover:shadow-lg relative overflow-hidden group",
                                         isSelected
-                                            ? "ring-2 ring-violet-500 border-violet-500"
-                                            : "hover:border-violet-500/50"
+                                            ? "ring-2 ring-ring border-primary/40"
+                                            : "hover:border-primary/40"
                                     )}
                                 >
                                     {isSelected && (
-                                        <div className="absolute top-2 right-2 h-5 w-5 rounded-full bg-violet-500 flex items-center justify-center">
+                                        <div className="absolute top-2 right-2 h-5 w-5 rounded-full bg-primary flex items-center justify-center">
                                             <Check className="h-3 w-3 text-white" />
                                         </div>
                                     )}
@@ -342,8 +342,8 @@ export default function CareerSelectionPage() {
                             className={cn(
                                 "p-4 cursor-pointer transition-all duration-200 hover:scale-105 hover:shadow-lg border-dashed",
                                 showCustomInput
-                                    ? "ring-2 ring-violet-500 border-violet-500"
-                                    : "hover:border-violet-500/50"
+                                    ? "ring-2 ring-ring border-primary/40"
+                                    : "hover:border-primary/40"
                             )}
                         >
                             <div className="h-10 w-10 rounded-lg bg-muted flex items-center justify-center mb-3">
@@ -396,7 +396,7 @@ export default function CareerSelectionPage() {
                         onClick={handleContinue}
                         disabled={loading || (!selectedCareer && !customCareer.trim())}
                         size="lg"
-                        className="bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 min-w-[200px]"
+                        className="bg-primary hover:bg-primary/90 min-w-[200px]"
                     >
                         {loading ? (
                             <>

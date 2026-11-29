@@ -282,7 +282,7 @@ export default function AssessmentPage() {
     if (loading) {
         return (
             <div className="min-h-screen flex flex-col items-center justify-center gap-4">
-                <Loader2 className="h-8 w-8 animate-spin text-violet-500" />
+                <Loader2 className="h-8 w-8 animate-spin text-primary" />
                 <div className="text-center">
                     <p className="font-medium">Generating your personalized assessment...</p>
                     <p className="text-sm text-muted-foreground">
@@ -318,10 +318,10 @@ export default function AssessmentPage() {
     if (!examStarted) {
         return (
             <div className="min-h-screen bg-background py-12 px-4 flex items-center justify-center">
-                <Card className="p-8 border-2 border-violet-200 max-w-2xl w-full">
+                <Card className="p-8 border-2 border-primary/40 max-w-2xl w-full">
                     <div className="text-center mb-6">
-                        <div className="mx-auto w-16 h-16 bg-violet-100 rounded-full flex items-center justify-center mb-4">
-                            <Lock className="h-8 w-8 text-violet-600" />
+                        <div className="mx-auto w-16 h-16 bg-accent rounded-full flex items-center justify-center mb-4">
+                            <Lock className="h-8 w-8 text-primary" />
                         </div>
                         <h1 className="text-3xl font-bold mb-2">Proctored Assessment</h1>
                         <p className="text-muted-foreground">
@@ -347,7 +347,7 @@ export default function AssessmentPage() {
 
                     <Button 
                         size="lg" 
-                        className="w-full bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-lg py-6"
+                        className="w-full bg-primary hover:bg-primary/90 text-lg py-6"
                         onClick={() => {
                             startProctoring();
                             setExamStarted(true);
@@ -413,7 +413,7 @@ export default function AssessmentPage() {
                         )}
                     </div>
 
-                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-sm font-medium mb-4">
+                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent text-primary text-sm font-medium mb-4">
                         <Target className="h-4 w-4" />
                         Step 2 of 3
                     </div>
@@ -441,7 +441,7 @@ export default function AssessmentPage() {
                             className={cn(
                                 "flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium transition-colors",
                                 phase === "career_knowledge"
-                                    ? "bg-violet-500 text-white"
+                                    ? "bg-primary text-white"
                                     : careerQuestions.every((q) => answers[q.id] !== undefined)
                                         ? "bg-green-500/20 text-green-600"
                                         : "bg-muted text-muted-foreground"
@@ -457,7 +457,7 @@ export default function AssessmentPage() {
                             className={cn(
                                 "flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium transition-colors",
                                 (phase === "aptitude" || phase === "situation")
-                                    ? "bg-violet-500 text-white"
+                                    ? "bg-primary text-white"
                                     : logicQuestions.every((q) => answers[q.id] !== undefined)
                                         ? "bg-green-500/20 text-green-600"
                                         : "bg-muted text-muted-foreground"
@@ -485,7 +485,7 @@ export default function AssessmentPage() {
                                 className={cn(
                                     "inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium mb-4",
                                     currentQuestion.category === "career_knowledge"
-                                        ? "bg-violet-500/10 text-violet-600"
+                                        ? "bg-accent text-primary"
                                         : "bg-blue-500/10 text-blue-600"
                                 )}
                             >
@@ -540,8 +540,8 @@ export default function AssessmentPage() {
                                             className={cn(
                                                 "flex items-center gap-3 p-4 rounded-lg border-2 cursor-pointer transition-all",
                                                 answers[currentQuestion.id] === index
-                                                    ? "border-violet-500 bg-violet-500/10"
-                                                    : "border-border hover:border-violet-500/50 hover:bg-accent"
+                                                    ? "border-primary/40 bg-accent"
+                                                    : "border-border hover:border-primary/40 hover:bg-accent"
                                             )}
                                         >
                                             <RadioGroupItem
@@ -571,7 +571,7 @@ export default function AssessmentPage() {
                         <Button
                             onClick={handleSubmit}
                             disabled={submitting || answers[currentQuestion.id] === undefined}
-                            className="bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700"
+                            className="bg-primary hover:bg-primary/90"
                         >
                             {submitting ? (
                                 <>
@@ -589,7 +589,7 @@ export default function AssessmentPage() {
                         <Button
                             onClick={handleNext}
                             disabled={answers[currentQuestion.id] === undefined}
-                            className="bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700"
+                            className="bg-primary hover:bg-primary/90"
                         >
                             Next
                             <ChevronRight className="h-4 w-4 ml-1" />
@@ -607,7 +607,7 @@ export default function AssessmentPage() {
                                 className={cn(
                                     "w-8 h-8 text-xs font-medium rounded transition-colors",
                                     currentIndex === index
-                                        ? "bg-violet-500 text-white"
+                                        ? "bg-primary text-white"
                                         : answers[q.id] !== undefined
                                             ? "bg-green-500/20 text-green-600 dark:text-green-400"
                                             : "bg-muted text-muted-foreground hover:bg-accent"

@@ -280,7 +280,7 @@ export default function ChallengesPage() {
     if (loading) {
         return (
             <div className="min-h-screen flex items-center justify-center">
-                <Loader2 className="h-8 w-8 animate-spin text-violet-500" />
+                <Loader2 className="h-8 w-8 animate-spin text-primary" />
             </div>
         );
     }
@@ -312,13 +312,13 @@ export default function ChallengesPage() {
                     animate={{ opacity: 1, y: 0 }}
                     className="mb-6"
                 >
-                    <Card className="p-4 bg-violet-500/10 border-violet-500/30">
+                    <Card className="p-4 bg-accent border-primary/40">
                         <div className="flex items-center gap-3 mb-2">
-                            <Loader2 className="h-4 w-4 animate-spin text-violet-600" />
-                            <span className="text-sm font-medium text-violet-700 dark:text-violet-300">
+                            <Loader2 className="h-4 w-4 animate-spin text-primary" />
+                            <span className="text-sm font-medium text-primary">
                                 Generating personalized challenges based on your profile...
                             </span>
-                            <span className="text-sm text-violet-600 ml-auto">{generationProgress}%</span>
+                            <span className="text-sm text-primary ml-auto">{generationProgress}%</span>
                         </div>
                         <Progress value={generationProgress} className="h-2" />
                     </Card>
@@ -362,8 +362,8 @@ export default function ChallengesPage() {
                 </Card>
                 <Card className="p-4">
                     <div className="flex items-center gap-3">
-                        <div className="h-10 w-10 rounded-lg bg-violet-500/20 flex items-center justify-center">
-                            <Zap className="h-5 w-5 text-violet-600" />
+                        <div className="h-10 w-10 rounded-lg bg-primary/15 flex items-center justify-center">
+                            <Zap className="h-5 w-5 text-primary" />
                         </div>
                         <div>
                             <p className="text-2xl font-bold">
@@ -435,7 +435,7 @@ export default function ChallengesPage() {
                     >
                         <Link href={`/challenges/${challenge.id}`}>
                             <Card className={cn(
-                                "p-4 hover:border-violet-500/50 transition-all cursor-pointer group",
+                                "p-4 hover:border-primary/40 transition-all cursor-pointer group",
                                 challenge.solved && "bg-green-500/5 border-green-500/30"
                             )}>
                                 <div className="flex items-center gap-4">
@@ -445,7 +445,7 @@ export default function ChallengesPage() {
                                             challenge.solved
                                                 ? "bg-green-500 text-white"
                                                 : challenge.isRecommended
-                                                    ? "bg-violet-500/20 text-violet-500"
+                                                    ? "bg-primary/15 text-primary"
                                                     : "bg-muted text-muted-foreground"
                                         )}
                                     >
@@ -454,7 +454,7 @@ export default function ChallengesPage() {
                                         ) : challenge.isRecommended ? (
                                             <Star className="h-4 w-4" />
                                         ) : (
-                                            <Zap className="h-4 w-4 text-violet-500" />
+                                            <Zap className="h-4 w-4 text-primary" />
                                         )}
                                     </div>
 
@@ -464,7 +464,7 @@ export default function ChallengesPage() {
                                                 "font-medium transition-colors",
                                                 challenge.solved
                                                     ? "text-green-700 dark:text-green-400"
-                                                    : "group-hover:text-violet-600"
+                                                    : "group-hover:text-primary"
                                             )}>
                                                 {challenge.title}
                                             </h3>
@@ -480,7 +480,7 @@ export default function ChallengesPage() {
                                                 </Badge>
                                             )}
                                             {challenge.isRecommended && !challenge.solved && (
-                                                <Badge variant="outline" className="text-violet-600 border-violet-500/30">
+                                                <Badge variant="outline" className="text-primary border-primary/40">
                                                     Recommended
                                                 </Badge>
                                             )}
@@ -494,7 +494,7 @@ export default function ChallengesPage() {
                                         <Badge variant="outline">{challenge.category}</Badge>
                                     </div>
 
-                                    <ChevronRight className="h-5 w-5 text-muted-foreground group-hover:text-violet-500 transition-colors" />
+                                    <ChevronRight className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors" />
                                 </div>
                             </Card>
                         </Link>

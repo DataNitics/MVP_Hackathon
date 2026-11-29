@@ -131,7 +131,7 @@ export default function QuizResultsPage() {
                 {/* RIASEC Chart */}
                 <Card className="p-6">
                     <h2 className="font-semibold text-lg mb-4 flex items-center gap-2">
-                        <Sparkles className="h-5 w-5 text-violet-500" />
+                        <Sparkles className="h-5 w-5 text-primary" />
                         Personality Profile: {result.personalityType}
                     </h2>
                     <div className="h-64">
@@ -257,8 +257,8 @@ export default function QuizResultsPage() {
                                 className={cn(
                                     "p-4 cursor-pointer transition-all h-full",
                                     selectedCareer === index
-                                        ? "border-2 border-violet-500 shadow-lg"
-                                        : "hover:border-violet-500/50"
+                                        ? "border-2 border-primary/40 shadow-lg"
+                                        : "hover:border-primary/40"
                                 )}
                                 onClick={() => setSelectedCareer(index)}
                             >
@@ -273,7 +273,7 @@ export default function QuizResultsPage() {
                                                         ? "bg-gradient-to-br from-gray-300 to-gray-400"
                                                         : index === 2
                                                             ? "bg-gradient-to-br from-amber-600 to-amber-700"
-                                                            : "bg-gradient-to-br from-violet-500 to-indigo-600"
+                                                            : "bg-primary"
                                             )}
                                         >
                                             {index + 1}
@@ -311,9 +311,9 @@ export default function QuizResultsPage() {
                     animate={{ opacity: 1, y: 0 }}
                     className="mb-8"
                 >
-                    <Card className="p-6 border-2 border-violet-500/30">
+                    <Card className="p-6 border-2 border-primary/40">
                         <div className="flex items-center gap-3 mb-4">
-                            <Briefcase className="h-6 w-6 text-violet-500" />
+                            <Briefcase className="h-6 w-6 text-primary" />
                             <h2 className="text-xl font-bold">
                                 {result.careers[selectedCareer].name}
                             </h2>
@@ -379,7 +379,7 @@ export default function QuizResultsPage() {
 
                         <div className="mt-6 flex gap-3">
                             <Link href={`/skills?career=${encodeURIComponent(result.careers[selectedCareer].name)}`}>
-                                <Button className="bg-gradient-to-r from-violet-600 to-indigo-600">
+                                <Button className="bg-primary">
                                     Analyze Skills Gap
                                     <ArrowRight className="ml-2 h-4 w-4" />
                                 </Button>

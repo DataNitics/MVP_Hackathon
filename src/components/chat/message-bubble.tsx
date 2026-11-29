@@ -48,16 +48,16 @@ export function MessageBubble({ message }: MessageBubbleProps) {
             {/* Avatar */}
             <div
                 className={cn(
-                    "h-8 w-8 rounded-lg flex items-center justify-center shrink-0 shadow-md",
+                    "h-8 w-8 rounded-lg flex items-center justify-center shrink-0 border",
                     isUser
-                        ? "bg-gradient-to-br from-blue-500 to-cyan-600"
-                        : "bg-gradient-to-br from-violet-500 to-indigo-600"
+                        ? "bg-primary border-primary text-primary-foreground"
+                        : "bg-accent border-border text-primary"
                 )}
             >
                 {isUser ? (
-                    <User className="h-4 w-4 text-white" />
+                    <User className="h-4 w-4" />
                 ) : (
-                    <Sparkles className="h-4 w-4 text-white" />
+                    <Sparkles className="h-4 w-4" />
                 )}
             </div>
 
@@ -66,7 +66,7 @@ export function MessageBubble({ message }: MessageBubbleProps) {
                 className={cn(
                     "group relative max-w-[80%] rounded-2xl px-4 py-3",
                     isUser
-                        ? "bg-gradient-to-r from-blue-500 to-cyan-600 text-white rounded-tr-sm"
+                        ? "bg-primary text-primary-foreground rounded-tr-sm"
                         : "bg-card border border-border rounded-tl-sm"
                 )}
             >

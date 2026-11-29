@@ -116,14 +116,14 @@ const quickActions = [
         href: "/chat",
         label: "AI Chat",
         icon: Sparkles,
-        color: "from-pink-500 to-rose-600",
+        color: "from-[#1E3A8A] to-[#0D9488]",
         description: "Career counseling",
     },
     {
         href: "/skills",
         label: "Skill Analysis",
         icon: Target,
-        color: "from-violet-500 to-purple-600",
+        color: "from-[#1E3A8A] to-[#0D9488]",
         description: "View your roadmap",
     },
     {
@@ -284,6 +284,19 @@ export default function ProfilePage() {
                     tenth_marks: profileRes.data.tenth_marks || "",
                     twelfth_marks: profileRes.data.twelfth_marks || "",
                 });
+            } else {
+                // Profile row missing — trigger may not have fired when this user
+                // signed up (e.g. before schema.sql was applied). Create a stub row
+                // so the user can still save changes immediately.
+                console.warn("[Profile] No row found for user, creating stub.");
+                const { data: newProfile } = await supabase
+                    .from("profiles")
+                    .upsert({ id: user.id, email: user.email ?? null }, { onConflict: "id" })
+                    .select()
+                    .single();
+                if (newProfile) {
+                    setProfile(newProfile);
+                }
             }
 
             if (assessmentRes.data) setAssessment(assessmentRes.data);
@@ -323,47 +336,56 @@ export default function ProfilePage() {
     }, [supabase, router]);
 
     const handleSave = async () => {
+        if (!profile?.id) {
+            toast.error("Cannot save: profile not loaded yet");
+            return;
+        }
         setSaving(true);
         try {
+            // Use upsert so this works even if the profile row was never created
+            // by the trigger (e.g. the user signed up before schema.sql was applied).
+            const payload = {
+                id: profile.id,
+                full_name: editForm.full_name,
+                phone: editForm.phone || null,
+                location: editForm.location || null,
+                current_education: editForm.current_education || null,
+                college: editForm.college || null,
+                personal_email: editForm.personal_email || null,
+                date_of_birth: editForm.date_of_birth || null,
+                father_name: editForm.father_name || null,
+                mother_name: editForm.mother_name || null,
+                father_email: editForm.father_email || null,
+                mother_email: editForm.mother_email || null,
+                father_phone: editForm.father_phone || null,
+                mother_phone: editForm.mother_phone || null,
+                faculty_advisor_name: editForm.faculty_advisor_name || null,
+                faculty_advisor_email: editForm.faculty_advisor_email || null,
+                tenth_marks: editForm.tenth_marks || null,
+                twelfth_marks: editForm.twelfth_marks || null,
+                updated_at: new Date().toISOString(),
+            };
+
             const { error } = await supabase
                 .from("profiles")
-                .update({
-                    full_name: editForm.full_name,
-                    phone: editForm.phone,
-                    location: editForm.location,
-                    current_education: editForm.current_education,
-                    // New fields
-                    college: editForm.college || null,
-                    personal_email: editForm.personal_email || null,
-                    date_of_birth: editForm.date_of_birth || null,
-                    father_name: editForm.father_name || null,
-                    mother_name: editForm.mother_name || null,
-                    father_email: editForm.father_email || null,
-                    mother_email: editForm.mother_email || null,
-                    father_phone: editForm.father_phone || null,
-                    mother_phone: editForm.mother_phone || null,
-                    faculty_advisor_name: editForm.faculty_advisor_name || null,
-                    faculty_advisor_email: editForm.faculty_advisor_email || null,
-                    tenth_marks: editForm.tenth_marks || null,
-                    twelfth_marks: editForm.twelfth_marks || null,
-                    updated_at: new Date().toISOString(),
-                })
-                .eq("id", profile?.id);
+                .upsert(payload, { onConflict: "id" });
 
-            if (error) throw error;
+            if (error) {
+                console.error("[Profile save error]", error.code, error.message, error.details);
+                toast.error(`Save failed: ${error.message}`);
+                return;
+            }
 
+            // Update local state so the page reflects the changes without a reload
             setProfile((prev) =>
-                prev
-                    ? {
-                        ...prev,
-                        ...editForm,
-                    }
-                    : null
+                prev ? { ...prev, ...editForm } : null
             );
             setEditing(false);
             toast.success("Profile updated successfully!");
-        } catch {
-            toast.error("Failed to update profile");
+        } catch (err) {
+            const msg = err instanceof Error ? err.message : "Unknown error";
+            console.error("[Profile save exception]", err);
+            toast.error(`Save failed: ${msg}`);
         } finally {
             setSaving(false);
         }
@@ -429,14 +451,14 @@ export default function ProfilePage() {
 
     if (loading) {
         return (
-            <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-violet-50 via-background to-indigo-50 dark:from-violet-950/20 dark:via-background dark:to-indigo-950/20">
+            <div className="min-h-screen flex items-center justify-center bg-background">
                 <motion.div
                     initial={{ scale: 0.8, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     className="flex flex-col items-center gap-4"
                 >
                     <div className="relative">
-                        <div className="h-16 w-16 rounded-full bg-gradient-to-r from-violet-500 to-indigo-600 animate-pulse" />
+                        <div className="h-16 w-16 rounded-full bg-primary animate-pulse" />
                         <Loader2 className="h-8 w-8 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-white animate-spin" />
                     </div>
                     <p className="text-muted-foreground">Loading your profile...</p>
@@ -453,11 +475,11 @@ export default function ProfilePage() {
     };
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-violet-50 via-background to-indigo-50 dark:from-violet-950/20 dark:via-background dark:to-indigo-950/20">
+        <div className="min-h-screen bg-background">
             {/* Animated Background Elements */}
             <div className="fixed inset-0 overflow-hidden pointer-events-none">
                 <motion.div
-                    className="absolute top-20 left-10 w-72 h-72 bg-violet-500/10 rounded-full blur-3xl"
+                    className="absolute top-20 left-10 w-72 h-72 bg-accent rounded-full blur-3xl"
                     animate={{
                         x: [0, 50, 0],
                         y: [0, 30, 0],
@@ -490,7 +512,7 @@ export default function ProfilePage() {
             >
                 {/* Header Section */}
                 <motion.div variants={itemVariants} className="mb-8">
-                    <Card className="p-6 overflow-hidden relative bg-gradient-to-br from-violet-500 to-indigo-600 border-0 text-white">
+                    <Card className="p-6 overflow-hidden relative bg-primary border-0 text-white">
                         {/* Decorative Pattern */}
                         <div className="absolute inset-0 opacity-10">
                             <div className="absolute top-0 right-0 w-96 h-96 border border-white/20 rounded-full -translate-y-1/2 translate-x-1/2" />
@@ -630,8 +652,8 @@ export default function ProfilePage() {
                                     <div className="px-8 py-6 max-h-[calc(92vh-80px)] overflow-y-auto">
                                         <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
                                         {/* Personal Information */}
-                                        <div className="rounded-xl border border-violet-500/20 bg-violet-500/5 p-5">
-                                            <h3 className="text-sm font-semibold text-violet-600 mb-3 flex items-center gap-2">
+                                        <div className="rounded-xl border border-primary/40 bg-accent p-5">
+                                            <h3 className="text-sm font-semibold text-primary mb-3 flex items-center gap-2">
                                                 <User className="h-4 w-4" />
                                                 Personal Information
                                             </h3>
@@ -820,7 +842,7 @@ export default function ProfilePage() {
                                                 Cancel
                                             </Button>
                                             <Button
-                                                className="flex-1 bg-gradient-to-r from-violet-600 to-indigo-600"
+                                                className="flex-1 bg-primary"
                                                 onClick={handleSave}
                                                 disabled={saving}
                                             >
@@ -842,11 +864,11 @@ export default function ProfilePage() {
                 {/* Stats Row */}
                 <motion.div variants={itemVariants} className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
                     <Card className="p-4 relative overflow-hidden group hover:shadow-lg transition-all">
-                        <div className="absolute inset-0 bg-gradient-to-br from-violet-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                        <div className="absolute inset-0 bg-accent/40 opacity-0 group-hover:opacity-100 transition-opacity" />
                         <div className="relative">
                             <div className="flex items-center gap-3 mb-2">
-                                <div className="h-10 w-10 rounded-xl bg-violet-500/20 flex items-center justify-center">
-                                    <Brain className="h-5 w-5 text-violet-600" />
+                                <div className="h-10 w-10 rounded-xl bg-primary/15 flex items-center justify-center">
+                                    <Brain className="h-5 w-5 text-primary" />
                                 </div>
                             </div>
                             <p className={cn("text-3xl font-bold", getReadinessColor(readinessScore))}>
@@ -896,11 +918,11 @@ export default function ProfilePage() {
                     </Card>
 
                     <Card className="p-4 relative overflow-hidden group hover:shadow-lg transition-all">
-                        <div className="absolute inset-0 bg-gradient-to-br from-pink-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                        <div className="absolute inset-0 bg-accent/40 opacity-0 group-hover:opacity-100 transition-opacity" />
                         <div className="relative">
                             <div className="flex items-center gap-3 mb-2">
-                                <div className="h-10 w-10 rounded-xl bg-pink-500/20 flex items-center justify-center">
-                                    <Sparkles className="h-5 w-5 text-pink-600" />
+                                <div className="h-10 w-10 rounded-xl bg-accent flex items-center justify-center">
+                                    <Sparkles className="h-5 w-5 text-primary" />
                                 </div>
                             </div>
                             <p className="text-3xl font-bold">{chatSessions}</p>
@@ -930,7 +952,7 @@ export default function ProfilePage() {
                     <motion.div variants={itemVariants}>
                         <Card className="p-6 h-full">
                             <div className="flex items-center gap-2 mb-4">
-                                <Award className="h-5 w-5 text-violet-500" />
+                                <Award className="h-5 w-5 text-primary" />
                                 <h2 className="font-semibold">Assessment Results</h2>
                             </div>
 
@@ -938,7 +960,7 @@ export default function ProfilePage() {
                                 <div className="space-y-4">
                                     <div className="flex items-center justify-between p-3 rounded-lg bg-muted/50">
                                         <span className="text-sm">Career Path</span>
-                                        <Badge className="bg-gradient-to-r from-violet-500 to-indigo-500 text-white">
+                                        <Badge className="bg-primary text-white">
                                             {assessment.selected_career}
                                         </Badge>
                                     </div>
@@ -967,9 +989,9 @@ export default function ProfilePage() {
                                         <div>
                                             <div className="flex justify-between text-sm mb-1">
                                                 <span>Total Score</span>
-                                                <span className="font-bold text-violet-600">{assessment.total_score}/20</span>
+                                                <span className="font-bold text-primary">{assessment.total_score}/20</span>
                                             </div>
-                                            <div className="h-3 rounded-full bg-gradient-to-r from-violet-500 to-indigo-500" style={{
+                                            <div className="h-3 rounded-full bg-primary" style={{
                                                 width: `${(assessment.total_score / 20) * 100}%`,
                                             }} />
                                         </div>
@@ -987,7 +1009,7 @@ export default function ProfilePage() {
                                         Complete your assessment to unlock insights
                                     </p>
                                     <Link href="/onboarding/career?retake=true">
-                                        <Button className="bg-gradient-to-r from-violet-600 to-indigo-600">
+                                        <Button className="bg-primary">
                                             Start Assessment
                                         </Button>
                                     </Link>
@@ -1137,7 +1159,7 @@ export default function ProfilePage() {
                 {/* Exam History */}
                 {testSessions.length > 0 && (
                     <motion.div variants={itemVariants} className="mb-8">
-                        <h2 className="font-semibold mb-4 flex items-center gap-2 text-violet-500">
+                        <h2 className="font-semibold mb-4 flex items-center gap-2 text-primary">
                             <BookOpen className="h-5 w-5" />
                             Completed Proctored Exams
                         </h2>
@@ -1153,11 +1175,11 @@ export default function ProfilePage() {
                                         </div>
                                         <div className="space-y-2 mt-4 text-sm text-muted-foreground">
                                             <p className="flex items-center gap-2">
-                                                <Calendar className="h-4 w-4 text-violet-500" />
+                                                <Calendar className="h-4 w-4 text-primary" />
                                                 {new Date(session.completed_at).toLocaleString()}
                                             </p>
                                             <p className="flex items-center gap-2">
-                                                <User className="h-4 w-4 text-violet-500" />
+                                                <User className="h-4 w-4 text-primary" />
                                                 Conducted by: <span className="font-medium text-foreground">{session.teacher_name}</span>
                                             </p>
                                         </div>
@@ -1199,7 +1221,7 @@ export default function ProfilePage() {
                                                 )}>
                                                     <Icon className="h-5 w-5 text-white" />
                                                 </div>
-                                                <h3 className="font-medium text-sm mb-1 group-hover:text-violet-600 transition-colors">
+                                                <h3 className="font-medium text-sm mb-1 group-hover:text-primary transition-colors">
                                                     {action.label}
                                                 </h3>
                                                 <p className="text-xs text-muted-foreground">
@@ -1221,7 +1243,7 @@ export default function ProfilePage() {
                     className="mt-8 text-center"
                 >
                     <Link href="/onboarding/career?retake=true">
-                        <Button variant="ghost" className="text-muted-foreground hover:text-violet-600">
+                        <Button variant="ghost" className="text-muted-foreground hover:text-primary">
                             <Rocket className="h-4 w-4 mr-2" />
                             Retake Assessment
                         </Button>

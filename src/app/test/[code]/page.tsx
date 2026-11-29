@@ -96,10 +96,10 @@ export default function TestWaitingRoom() {
                 className="w-full max-w-md text-center"
             >
                 <div className="glass-panel p-12 rounded-3xl relative overflow-hidden">
-                    <div className="absolute inset-0 bg-gradient-to-b from-violet-500/10 to-transparent pointer-events-none" />
+                    <div className="absolute inset-0 bg-accent/20 pointer-events-none" />
 
                     <div className="relative z-10 flex flex-col items-center">
-                        <Loader2 className="w-12 h-12 text-violet-500 animate-spin mb-6" />
+                        <Loader2 className="w-12 h-12 text-primary animate-spin mb-6" />
                         
                         <h1 className="text-2xl font-bold mb-2">Waiting Room</h1>
                         <p className="text-muted-foreground mb-8">
@@ -107,7 +107,7 @@ export default function TestWaitingRoom() {
                         </p>
 
                         <div className="flex items-center gap-2 px-4 py-2 bg-background/50 rounded-full border border-border">
-                            <Users className="w-4 h-4 text-violet-500" />
+                            <Users className="w-4 h-4 text-primary" />
                             <span className="font-medium">{studentCount} student{studentCount !== 1 ? 's' : ''} joined</span>
                         </div>
                         
